@@ -1,0 +1,118 @@
+# 2026-11-24-upstream-sync-92a4e450f.yaml — Canonical Proposal (YAML-first, V2.9)
+# AI 起草、AI 修改、AI 消费。Human View 由 `stdd canon generate` 生成。
+
+meta:
+  change_id: "2026-11-24-upstream-sync-92a4e450f"
+  title: "合并上游 main 至 b5e6204b0 并保留二开行为契约"
+  created: "2026-11-24T14:22:47.658562"
+  status: draft
+  version: "2.9"
+
+why:
+  problem: |
+    Multica fork 需要同步上游 main 的最新更新。当前共同祖先为
+    ff41e7a77010fcac63f9d1e7244161fe99b6b69e，fork 代码基线为
+    dbe2bf0035c3e172b5484edc002e4cbfde1b6681，冻结的 fork 准备提交为
+    fa5b28c38000a089e575b13cf1be83c6eb76b562，实际 fetch 的上游目标为
+    b5e6204b00dd2a0896f73d1f458052910fc25c48。原已批准目标
+    92a4e450fb5c7d1de40cd5656772f47a22c62096 之后新增 32 个提交、561 个变更文件；
+    完整窗口双方共同修改路径由 242 个增至 244 个，apps/mobile 文件由 82 个增至 85 个。
+    上游新增迁移 747–753，fork 迁移 665–729 与上游 665–753 撞号；
+    多个二开执行链与上游新顺序存在语义冲突，根前端门禁不覆盖独立 mobile 客户端。
+  motivation: |
+    按仓库既有 CUSTOM.md 流程完成可追溯的上游同步，避免仅解决文本冲突后丢失二开行为或破坏迁移依赖。
+
+what_changes:
+  - id: C1
+    description: "Gate 1/2 重审批准后，在不同于旧候选的独立 worktree 和同步分支执行 no-ff/no-commit merge；两父 merge commit 须另获授权，完整覆盖 web/desktop/mobile 并保留冻结基线溯源。"
+    type: modified
+  - id: C2
+    description: "按行为契约重接二开增量；功能重叠以上游实现为准，无 Git 冲突的 AIFIRST 挂钩也逐条归因。"
+    type: modified
+  - id: C3
+    description: "保留上游 665–753，将 fork 迁移 665–729 整体顺延 +89 至 754–818，合并 origin 约束枚举并集，同步 cleanup map、hook/condition、迁移测试与号引用；请求回退范围内的旧约束不允许现存 origin 时，在任何 down 操作前拒绝整个请求，并在隔离库验证既有 fork 升级与限定范围回环。"
+    type: modified
+  - id: C4
+    description: "从真源重跑 sqlc 与治理生成器，不手工解决生成文件冲突。"
+    type: modified
+  - id: C5
+    description: "为授权与取消、runtime teardown、task slot lease、retry locking、terminal reporting、实时隐私、workspace revocation 和 autopilot 幂等链路补充或复用定向验证；#146 终态恢复测试同时验证上游 no_tool_calls_started，并执行 mobile 独立质量门禁。"
+    type: modified
+  - id: C6
+    description: "合并前在新候选 CUSTOM-LEDGER.md 的 #397 补记 packages/views/locales/ru/squads.json 的原提交空 parity；记录同步 SHA、迁移映射、挂钩去留、测试证据与未执行事项。"
+    type: modified
+  - id: C7
+    description: "讨论晋升跟随上游移除的 Issue 数量配额，不保留晋升专属限额；保留私有项目可见性、工作区成员校验、幂等及失败零残留。"
+    type: modified
+
+capabilities:
+  new: []
+  modified:
+    - name: upstream-sync
+      description: "将上游 main 更新合并进长期 fork，并保持二开增量可归因、可验证。"
+    - name: migration-compatibility
+      description: "迁移号顺延后，空库与既有 fork 库的版本账本均具备明确、可验证的兼容路径。"
+    - name: fork-behavior-preservation
+      description: "在上游新执行链上保留二开授权、隔离、清理与幂等行为，默认路径仍符合上游契约。"
+
+constraints:
+  - "同步目标冻结为 UPSTREAM b5e6204b00dd2a0896f73d1f458052910fc25c48；窗口外提交不纳入。原已批准的 92a4e450fb5c7d1de40cd5656772f47a22c62096 仅作为历史事实保留，其批准不覆盖新目标。"
+  - "新目标须重审 Gate 1/2；重新批准前不创建新 worktree、不执行新目标 merge。merge commit 须另获用户授权。"
+  - "旧目标 worktree 的未提交候选及其合并状态原样保留；新目标另建不同 worktree 和同步分支，不覆盖、清理或复用旧候选。"
+  - "冻结准备提交 fa5b28c38000a089e575b13cf1be83c6eb76b562；它在 decf1fde7 之上仅追加 CUSTOM-LEDGER.md 核账修订，代码树等价于 Gate 1 冻结的 dbe2bf003。"
+  - "生成产物必须从真源重新生成；不得手工编辑 generated 文件来消除冲突。"
+  - "每条二开改动必须能对应台账 #N；已上游化项必须退役二开实现并记录依据。"
+  - "高风险链路必须由能区分正确与错误顺序或副作用的定向验证证明。"
+  - "不 push、不部署、不重启运行中服务、不修改已部署库的 schema_migrations。"
+  - "未跟踪文件 NUL 保持不动，不进入任何提交。"
+  - "origin 约束回退不得自动删除或改写 issue 及关联业务记录；若请求范围内任何目标旧约束不允许现存 origin，在首个 down SQL、hook、condition 或账本变更前拒绝整个请求，保留数据及整个 schema_migrations 的所有内容和 applied_at。整个回退请求期间须确保无并发业务写入；本轮只在隔离库验证，不操作运行中服务。"
+  - "整请求预先拒绝不代表多条 down 原子执行；限定的空隔离库回环和既有 fork 夹具升级不证明实际业务库全范围回环安全。"
+  - "现有未提交文档修订已按用户选择保存为独立准备提交，不与同步结果静默混合。"
+
+stakeholders:
+  - "仓库维护者"
+  - "Multica 服务与数据库运维方"
+  - "依赖二开授权、执行、实时隐私和清理行为的用户"
+
+risk_areas:
+  - capability: migration-compatibility
+    risk: "迁移撞号与 issue_origin_type_check 重建可能丢失枚举、阻断既有库升级，或在回退时删除不兼容记录。"
+    mitigation: "整体顺延并做枚举并集；请求范围内旧约束不允许现存 origin 时在任何 down 操作前拒绝整个请求并保留数据和完整账本；限定范围空库回环、拒绝回退和既有库升级分别隔离验证。既有库采用 672/673 legacy 前缀与 668 superseded 的最小账本修复，不在本次修改运行中库。"
+  - capability: fork-behavior-preservation
+    risk: "Git 无冲突的调用顺序变化可能让二开前置校验、清理或隐私保护静默失效。"
+    mitigation: "对照 BASE/FORK/UPSTREAM 逐链核对，并用定向测试断言顺序、失败副作用和默认关闭行为。"
+  - capability: upstream-sync
+    risk: "244 个共同修改文件、旧目标后新增的 561 个变更文件与生成物扩大冲突面和回归范围。"
+    mitigation: "thorough 模式、逐文件决策矩阵、生成物重跑、常规全量门禁与失败集对账。"
+
+non_goals:
+  - "不处理与本次上游窗口无关的 fork 技术债。"
+  - "不新增产品功能、不重构无关代码、不改变二开默认开关。"
+  - "不执行远端推送、部署、服务重启或已部署数据库账本修复。"
+  - "不清理 NUL，不废弃其他在途 STDD change。"
+
+critical:
+  is_critical: true
+  risk_assessment:
+    safety_critical: true
+    financial: false
+    cross_system: true
+
+anchoring:
+  level: L3
+  reference_changes:
+    - "2026-10-20-upstream-sync-4efd5062c9"
+  anchor_implementations:
+    - "CUSTOM.md"
+    - "CUSTOM-LEDGER.md"
+  pattern_index: "anchors/L3-patterns/2026-11-24-upstream-sync-92a4e450f/index.md"
+
+success_criteria:
+  - "另获授权后创建的 merge commit 第一父为 fa5b28c38000a089e575b13cf1be83c6eb76b562，第二父为 b5e6204b00dd2a0896f73d1f458052910fc25c48，且无未解决冲突；旧目标未提交候选及其合并状态保持不变。"
+  - "fork 迁移 665–729 全部顺延 +89 至 754–818，上游 665–753 保持原版本；cleanup map、hook/condition、迁移测试与号引用同步；空隔离库 migrate up 末位为 818，既有 fork 夹具经隔离账本修复后升级成功且 origin 并集保持 validated。"
+  - "issue_origin_type_check 保留上游与 fork 的 11 值并集；请求范围内旧约束不允许现存 origin 时整个回退在任何 down 操作前被拒绝，issue、关联记录、项目会话及整个 schema_migrations 内容和 applied_at 保留；无并发业务写入时兼容夹具验证相应版本 down/up，空隔离库验证 818–754 回环，不声称多条 down 原子或业务库全回环安全。"
+  - "授权/取消、teardown、slot lease、retry locking、terminal reporting、实时隐私、workspace revocation、autopilot 的高风险定向验证全部通过；#146 终态恢复与上游 no_tool_calls_started 一并验证；晋升跟随上游移除 Issue 数量限额并验证私有项目权限、幂等及失败零残留。"
+  - "sqlc 与治理生成器重跑后无意外 diff，所有二开改动逐项归因，已上游化项无双实现。"
+  - "pnpm typecheck、pnpm lint、pnpm test、make test 或等价 make check 达到仓库门禁；失败项与既有基线逐项对账。"
+  - "mobile typecheck、lint 和 test 全部退出 0；native/device 视觉与跨客户端验证不在本次范围，并在台账记录未执行。"
+  - "新候选 CUSTOM-LEDGER.md 在合并前补齐 #397 的 ru/squads.json 空 parity 路径，记录 #146 终态恢复测试归因及本次同步 SHA、迁移映射、挂钩去留、实际测试结果和未执行事项。"

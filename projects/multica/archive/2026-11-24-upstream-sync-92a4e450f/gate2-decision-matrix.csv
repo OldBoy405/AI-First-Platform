@@ -1,0 +1,245 @@
+path,area,risk,decision,verification,ledger_refs
+.github/ci-paths.json,ci-build,medium,union,node --test scripts/ci-scope.test.mjs,"#330"
+.github/workflows/ci.yml,ci-build,critical,union,pnpm test:scripts,"#113,#132,#137,#153,#318,#330,#341,#343,#356,#371,#378"
+.gitignore,ci-build,low,union,git check-ignore -v .workbuddy .mcp.json next-env.d.ts,#337
+Makefile,ci-build,high,reattach-hook,pnpm test:scripts,"#354,#356,#371,#378,#388,#390"
+apps/desktop/scripts/package.mjs,desktop-build,low,reattach-hook,node --check apps/desktop/scripts/package.mjs,#359
+apps/desktop/src/main/index.ts,desktop,high,semantic-review,pnpm --filter @multica/desktop test -- main/auth-session-coordinator.test.ts main/notification-gate.test.ts,"#154,#308"
+apps/desktop/src/preload/index.d.ts,desktop,medium,union,pnpm --filter @multica/desktop typecheck,#154
+apps/desktop/src/preload/index.ts,desktop,medium,union,pnpm --filter @multica/desktop typecheck,#154
+apps/desktop/src/renderer/src/routes.tsx,desktop,high,semantic-review,pnpm --filter @multica/desktop typecheck,"#51,#54"
+apps/mobile/components/inbox/detail-label.tsx,mobile,low,union,pnpm --filter @multica/mobile typecheck,#112
+apps/mobile/locales/en/inbox.json,localization,low,union,pnpm --filter @multica/mobile test -- lib/i18n/resources.test.ts,#112
+apps/mobile/locales/zh-Hans/inbox.json,localization,low,union,pnpm --filter @multica/mobile test -- lib/i18n/resources.test.ts,#112
+apps/web/app/auth/callback/page.tsx,web,high,semantic-review,pnpm --filter @multica/web test -- app/auth/callback/page.test.tsx app/auth/callback/page-session.test.tsx,#308
+e2e/issue-task-history.spec.ts,e2e,high,reattach-hook,pnpm exec playwright test e2e/issue-task-history.spec.ts,"#361,#391"
+packages/core/api/client.test.ts,core-api,medium,semantic-review,pnpm --filter @multica/core test -- api/client.test.ts,"#23; #66; #308"
+packages/core/api/client.ts,core-api,high,semantic-review,pnpm --filter @multica/core typecheck,"#66,#71,#81,#308"
+packages/core/api/schemas.test.ts,core-api,medium,semantic-review,pnpm --filter @multica/core test -- api/schemas.test.ts,#71
+packages/core/api/schemas.ts,core-api,high,semantic-review,pnpm --filter @multica/core typecheck,"#66,#71,#81,#396"
+packages/core/chat/queries.test.ts,core-chat,medium,semantic-review,pnpm --filter @multica/core test -- chat/queries.test.ts,#105
+packages/core/chat/queries.ts,core-chat,high,reattach-hook,pnpm --filter @multica/core test -- chat/queries.test.ts,#105
+packages/core/diagnostics/diagnostic-context.ts,core-shared,medium,union,pnpm --filter @multica/core typecheck,"#46; #51"
+packages/core/issues/ws-updaters.ts,core-issues,low,reattach-hook,pnpm --filter @multica/core test -- issues/ws-updaters.test.ts,#104
+packages/core/package.json,core-shared,medium,union,pnpm --filter @multica/core typecheck,#329
+packages/core/paths/consistency.test.ts,core-paths,medium,union,pnpm --filter @multica/core test -- paths/consistency.test.ts,#46
+packages/core/paths/paths.ts,core-paths,medium,union,pnpm --filter @multica/core typecheck,"#46; #51"
+packages/core/paths/reserved-slugs.ts,core-paths,medium,union,pnpm --filter @multica/core test -- paths/reserved-slugs.test.ts,#46
+packages/core/paths/route-icons.ts,core-paths,medium,union,pnpm --filter @multica/core test -- paths/route-icons.test.ts,#46
+packages/core/paths/spaces.ts,core-paths,medium,union,pnpm --filter @multica/core test -- paths/spaces.test.ts,#46
+packages/core/platform/auth-initializer.tsx,core-platform,high,semantic-review,pnpm --filter @multica/core test -- platform/auth-initializer.test.tsx,#308
+packages/core/projects/mutations.ts,core-projects,high,reattach-hook,pnpm --filter @multica/core test -- projects/mutations.test.tsx,#66
+packages/core/projects/queries.ts,core-projects,high,reattach-hook,pnpm --filter @multica/core typecheck,"#18; #19; #20; #21; #22; #23"
+packages/core/realtime/provider.tsx,core-realtime,high,semantic-review,pnpm --filter @multica/core test -- realtime/provider-session.test.tsx,#308
+packages/core/realtime/use-realtime-sync-invitations.test.tsx,core-realtime,medium,semantic-review,pnpm --filter @multica/core test -- realtime/use-realtime-sync-invitations.test.tsx,#308
+packages/core/realtime/use-realtime-sync.ts,core-realtime,high,semantic-review,pnpm --filter @multica/core test -- realtime/use-realtime-sync.test.ts,"#154,#308"
+packages/core/types/agent.ts,core-types,high,semantic-review,pnpm --filter @multica/core typecheck,"#19; #54"
+packages/core/types/chat.ts,core-types,medium,union,pnpm --filter @multica/core typecheck,"#71,#396"
+packages/core/types/events.ts,core-types,medium,union,pnpm --filter @multica/core typecheck,#23
+packages/core/types/inbox.ts,core-types,medium,union,pnpm --filter @multica/core typecheck,#112
+packages/core/types/index.ts,core-types,high,semantic-review,pnpm --filter @multica/core typecheck,"#46; #51; #54"
+packages/core/types/issue.ts,core-types,medium,union,pnpm --filter @multica/core typecheck,#81
+packages/core/types/project.ts,core-types,medium,union,pnpm --filter @multica/core typecheck,"#18; #24"
+packages/views/auth/login-page.test.tsx,views-auth,medium,semantic-review,pnpm --filter @multica/views test -- auth/login-page.test.tsx,#308
+packages/views/chat/components/chat-input.test.tsx,views-chat,medium,semantic-review,pnpm --filter @multica/views test -- chat/components/chat-input.test.tsx,"#25; #82"
+packages/views/chat/components/chat-input.tsx,views-chat,high,semantic-review,pnpm --filter @multica/views test -- chat/components/chat-input.test.tsx,"#25,#82"
+packages/views/chat/components/chat-message-list.test.tsx,views-chat,medium,semantic-review,pnpm --filter @multica/views test -- chat/components/chat-message-list.test.tsx,#396
+packages/views/chat/components/chat-message-list.tsx,views-chat,high,semantic-review,pnpm --filter @multica/views test -- chat/components/chat-message-list.test.tsx,"#18; #396"
+packages/views/chat/components/chat-window.tsx,views-chat,high,semantic-review,pnpm --filter @multica/views test -- chat/components/chat-window.test.tsx,#105
+packages/views/chat/components/use-chat-controller.test.tsx,views-chat,medium,semantic-review,pnpm --filter @multica/views test -- chat/components/use-chat-controller.test.tsx,#105
+packages/views/chat/components/use-chat-controller.ts,views-chat,high,semantic-review,pnpm --filter @multica/views test -- chat/components/use-chat-controller.test.tsx,#105
+packages/views/dashboard/components/leaderboard.tsx,views-dashboard,high,semantic-review,pnpm --filter @multica/views typecheck,#46
+packages/views/editor/content-editor.tsx,views-editor,high,semantic-review,pnpm --filter @multica/views test -- editor/content-editor.test.tsx editor/content-editor-quick-actions.test.tsx,#25
+packages/views/editor/extensions/index.ts,views-editor,high,semantic-review,pnpm --filter @multica/views typecheck,#25
+packages/views/editor/extensions/mention-suggestion.tsx,views-editor,high,semantic-review,pnpm --filter @multica/views test -- editor/extensions/mention-suggestion.test.tsx,#25
+packages/views/editor/utils/link-handler.ts,views-editor,medium,union,pnpm --filter @multica/views test -- editor/utils/link-handler.test.ts,#46
+packages/views/inbox/components/inbox-detail-label.tsx,views-inbox,medium,union,pnpm --filter @multica/views test -- inbox/components/inbox-detail-label.test.tsx,#22
+packages/views/inbox/components/inbox-page.test.tsx,views-inbox,medium,semantic-review,pnpm --filter @multica/views test -- inbox/components/inbox-page.test.tsx,#21
+packages/views/inbox/components/inbox-page.tsx,views-inbox,high,semantic-review,pnpm --filter @multica/views test -- inbox/components/inbox-page.test.tsx,"#21; #22"
+packages/views/issues/components/issue-detail.test.tsx,views-issues,medium,semantic-review,pnpm --filter @multica/views test -- issues/components/issue-detail.test.tsx,#81
+packages/views/issues/components/issue-detail.tsx,views-issues,high,semantic-review,pnpm --filter @multica/views test -- issues/components/issue-detail.test.tsx,#81
+packages/views/layout/global-shortcuts.chat.test.tsx,views-layout,medium,union,pnpm --filter @multica/views test -- layout/global-shortcuts.chat.test.tsx,#46
+packages/views/layout/global-shortcuts.history.test.tsx,views-layout,medium,union,pnpm --filter @multica/views test -- layout/global-shortcuts.history.test.tsx,#46
+packages/views/layout/panels/team-panel.tsx,views-layout,high,semantic-review,pnpm --filter @multica/views test -- layout/panels/team-panel.test.tsx,#46
+packages/views/layout/route-icon-components.tsx,views-layout,medium,union,pnpm --filter @multica/views typecheck,#46
+packages/views/locales/en/chat.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#105
+packages/views/locales/en/inbox.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#112
+packages/views/locales/en/issues.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#81
+packages/views/locales/en/layout.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/locales/en/modals.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#17
+packages/views/locales/en/projects.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,"#66,#71,#81"
+packages/views/locales/en/search.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#51
+packages/views/locales/en/skills.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#54
+packages/views/locales/en/usage.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/locales/es/chat.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#105
+packages/views/locales/es/inbox.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,"#21; #22"
+packages/views/locales/es/issues.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#81
+packages/views/locales/es/layout.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/locales/es/modals.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#17
+packages/views/locales/es/projects.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,"#66,#71,#81"
+packages/views/locales/es/search.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#51
+packages/views/locales/es/skills.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#54
+packages/views/locales/es/usage.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/locales/fr/chat.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#105
+packages/views/locales/fr/inbox.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,"#21; #22; #107"
+packages/views/locales/fr/issues.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#81
+packages/views/locales/fr/layout.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/locales/fr/modals.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,"#17; #107"
+packages/views/locales/fr/projects.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,"#66,#71,#81"
+packages/views/locales/fr/search.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#51
+packages/views/locales/fr/skills.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#54
+packages/views/locales/fr/usage.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/locales/ja/chat.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#105
+packages/views/locales/ja/inbox.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#112
+packages/views/locales/ja/issues.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#81
+packages/views/locales/ja/layout.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/locales/ja/modals.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#17
+packages/views/locales/ja/projects.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,"#66,#71,#81"
+packages/views/locales/ja/search.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#51
+packages/views/locales/ja/skills.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#54
+packages/views/locales/ja/usage.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/locales/ko/chat.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#105
+packages/views/locales/ko/inbox.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#112
+packages/views/locales/ko/issues.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#81
+packages/views/locales/ko/layout.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/locales/ko/modals.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#17
+packages/views/locales/ko/projects.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,"#66,#71,#81"
+packages/views/locales/ko/search.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#51
+packages/views/locales/ko/skills.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#54
+packages/views/locales/ko/usage.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/locales/ru/agents.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#397
+packages/views/locales/ru/chat.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#105
+packages/views/locales/ru/inbox.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,"#21; #22"
+packages/views/locales/ru/issues.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#81
+packages/views/locales/ru/layout.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/locales/ru/modals.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#17
+packages/views/locales/ru/projects.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,"#66,#71,#81"
+packages/views/locales/ru/search.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#51
+packages/views/locales/ru/settings.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#397
+packages/views/locales/ru/skills.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#54
+packages/views/locales/ru/usage.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/locales/zh-Hans/chat.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#105
+packages/views/locales/zh-Hans/inbox.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#112
+packages/views/locales/zh-Hans/issues.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#81
+packages/views/locales/zh-Hans/layout.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/locales/zh-Hans/modals.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#17
+packages/views/locales/zh-Hans/projects.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,"#66,#71,#81"
+packages/views/locales/zh-Hans/search.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#51
+packages/views/locales/zh-Hans/skills.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#54
+packages/views/locales/zh-Hans/usage.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/locales/zh-Hant/chat.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#105
+packages/views/locales/zh-Hant/inbox.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,"#21; #22"
+packages/views/locales/zh-Hant/issues.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#81
+packages/views/locales/zh-Hant/layout.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/locales/zh-Hant/modals.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#17
+packages/views/locales/zh-Hant/projects.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,"#66,#71,#81"
+packages/views/locales/zh-Hant/search.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#51
+packages/views/locales/zh-Hant/skills.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#54
+packages/views/locales/zh-Hant/usage.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts,#46
+packages/views/modals/quick-create-issue.test.tsx,views-modals,medium,semantic-review,pnpm --filter @multica/views test -- modals/quick-create-issue.test.tsx,#107
+packages/views/modals/quick-create-issue.tsx,views-modals,high,semantic-review,pnpm --filter @multica/views test -- modals/quick-create-issue.test.tsx,#17
+packages/views/package.json,views-shared,medium,union,pnpm --filter @multica/views typecheck,#106
+packages/views/projects/components/project-detail.test.tsx,views-projects,medium,semantic-review,pnpm --filter @multica/views test -- projects/components/project-detail.test.tsx,"#18; #19"
+packages/views/projects/components/project-detail.tsx,views-projects,high,semantic-review,pnpm --filter @multica/views test -- projects/components/project-detail.test.tsx,"#18; #19"
+packages/views/search/root-view.tsx,views-search,high,semantic-review,pnpm --filter @multica/views test -- search/search-command.test.tsx,#51
+packages/views/search/search-command.test.tsx,views-search,medium,semantic-review,pnpm --filter @multica/views test -- search/search-command.test.tsx,#51
+packages/views/search/use-root-model.ts,views-search,high,semantic-review,pnpm --filter @multica/views test -- search/search-command.test.tsx,"#46; #51"
+packages/views/skills/components/skill-detail-page.tsx,views-skills,high,reattach-hook,pnpm --filter @multica/views test -- skills/components/skill-detail-page.test.tsx,#54
+scripts/ci-scope.test.mjs,ci-build,critical,union,node --test scripts/ci-scope.test.mjs,"#113,#330,#343,#371,#378,#382,#385"
+server/cmd/migrate/main.go,server-migrations,high,renumber-migration,(cd server && go test ./cmd/migrate ./internal/migrations -count=1) # planned: +89 to 754-818; preserve upstream 747-753 and both cleanup maps; see migration preflight in MD,"#39,#48,#54,#68,#78"
+server/cmd/multica/main.go,server-cli,medium,union,(cd server && go build ./cmd/multica),#57
+server/cmd/server/listeners.go,server-cli,critical,semantic-review,(cd server && go test ./cmd/server -run 'TestRegisterListeners_ChatContentGoesOnlyToSessionOwner|TestRegisterListeners_ChatContentWithoutOwnerIsDropped|TestChatEventFailsClosedWithoutRecipient|TestChatEventSharedKindRoutesToWorkspace' -count=1),"#70,#368,#375"
+server/cmd/server/listeners_scope_test.go,server-cli,medium,semantic-review,(cd server && go test ./cmd/server -run 'TestRegisterListeners_ChatContentGoesOnlyToSessionOwner|TestRegisterListeners_ChatContentWithoutOwnerIsDropped|TestRegisterListeners_ChatRoutingKeepsInProcessListeners' -count=1),#375
+server/cmd/server/main.go,server-cli,high,reattach-hook,(cd server && go test ./cmd/server -count=1),"#43,#65,#147,#347"
+server/cmd/server/router.go,server-cli,high,reattach-hook,(cd server && go test ./cmd/server -count=1),"#1,#5,#31,#44,#49,#53,#55,#56,#61,#62,#70,#80,#116,#147,#161,#162,#228,#275,#308,#345,#346"
+server/internal/daemon/client.go,server-daemon,high,reattach-hook,(cd server && go test ./internal/daemon -run 'TestTerminalReportsCarryRetiredSessionID|TestTerminalReportsOmitEmptyRetiredSessionID|TestReportTaskResult_NonCompletedHitsFailEndpoint' -count=1) # planned: forward no-tool proof and downgrade unverified Trae for older servers,"#149; #168; #170"
+server/internal/daemon/config.go,server-daemon,high,reattach-hook,(cd server && go test ./internal/daemon -run 'TestMKb007' -count=1),#149
+server/internal/daemon/config_test.go,server-daemon,medium,union,(cd server && go test ./internal/daemon -run 'TestMKb007' -count=1),#149
+server/internal/daemon/daemon.go,server-daemon,critical,semantic-review,(cd server && go test ./internal/daemon -run 'TestExecutionTaskClaimReadPrecedesRootPreparation|TestExecutionTaskClaimFailureDoesNotSendUnfencedTerminalCallback|TestNewTaskSlotSemaphoreReturnsStableSlotIndexes|TestReportTaskResult_NonCompletedHitsFailEndpoint' -count=1) # planned: preserve claim/preflight and Trae original-turn proof,"#58,#72,#88,#100,#114,#129,#131,#146,#149,#166,#169,#170,#284,#334,#400"
+server/internal/daemon/daemon_test.go,server-daemon,medium,semantic-review,(cd server && go test ./internal/daemon -run 'TestExecuteAndDrain_DenialLoop_FiresOnConsecutiveDenials|TestGateAntigravityResumeAcrossWorkdirs' -count=1),#72
+server/internal/daemon/execenv/context.go,server-daemon,high,reattach-hook,(cd server && go test ./internal/daemon/execenv -count=1),#109
+server/internal/daemon/execenv/execenv.go,server-daemon,high,semantic-review,(cd server && go test ./internal/daemon/execenv -count=1),"#8; #20; #36; #109; #110"
+server/internal/daemon/execenv/execenv_test.go,server-daemon,medium,union,(cd server && go test ./internal/daemon/execenv -run 'TestPrepareLocalPipelineSkipsWorkspaceSidecars' -count=1),#36
+server/internal/daemon/execenv/local_worktree.go,server-daemon,high,semantic-review,(cd server && go test ./internal/daemon/execenv -count=1),#8
+server/internal/daemon/execenv/runtime_config_kind_test.go,server-daemon,medium,union,(cd server && go test ./internal/daemon/execenv -run 'TestAskOnlyChatBriefOmitsRepositories|TestBuildMetaSkillContentDocsFollowFlag' -count=1),#20
+server/internal/daemon/execenv/runtime_config_sections.go,server-daemon,high,semantic-review,(cd server && go test ./internal/daemon/execenv -count=1),#96
+server/internal/daemon/execenv/runtime_config_test.go,server-daemon,medium,reattach-hook,(cd server && go test ./internal/daemon/execenv -count=1),#96
+server/internal/daemon/health_test.go,server-daemon,medium,semantic-review,(cd server && go test ./internal/daemon -run 'TestHealthHandlerRespondsWhileTaskRepoLookupWaits|TestHealthHandlerReportsTerminalReportQueueCountsAndBytes' -count=1),"#107,#288,#373"
+server/internal/daemon/local_directory.go,server-daemon,high,reattach-hook,(cd server && go test ./internal/daemon -count=1),#149
+server/internal/daemon/prompt.go,server-daemon,high,semantic-review,(cd server && go test ./internal/daemon/execenv -count=1),"#33,#47,#122"
+server/internal/daemon/runtime_mcp_test.go,server-daemon,medium,reattach-hook,(cd server && go test ./internal/daemon -run 'TestListRuntimeLocalMcpServersCodexRedactsDetails|TestMergeRuntimeAndAgentMcpConfigPiLeavesUserFileAlone' -count=1),#398
+server/internal/daemon/skills_for_env_test.go,server-daemon,medium,union,(cd server && go test ./internal/daemon -run 'TestConvertSkillsForEnvPreservesBuiltinIdentity' -count=1),#373
+server/internal/daemon/terminal_report_queue.go,server-daemon,critical,semantic-review,(cd server && go test ./internal/daemon -run 'TestTerminalReportStoreRoundTripAndPermissions|TestTerminalReportForegroundAndReplayDoNotSendConcurrently|TestRunBatchPollerReleasesSlotAfterTerminalRetryExhaustion|TestTerminalReportStorePreservesClaimTuple|TestTerminalReportReplaysAfterDaemonRestart|TestMRecovery003|TestMRecovery004' -count=1) # planned: preserve claim/recovery and no-tool proof on replay,"#146,#170"
+server/internal/daemon/types.go,server-daemon,medium,union,(cd server && go build ./internal/daemon),"#33,#127,#142,#334"
+server/internal/daemon/wakeup.go,server-daemon,high,reattach-hook,(cd server && go build ./internal/daemon),#149
+server/internal/daemonws/hub.go,server-realtime,high,semantic-review,(cd server && go test ./internal/daemonws -count=1),#149
+server/internal/daemonws/hub_test.go,server-realtime,medium,semantic-review,(cd server && go test ./internal/daemonws -count=1),#149
+server/internal/handler/agent.go,server-handler,high,semantic-review,(cd server && go test ./internal/handler -run 'TestClaimTaskByRuntimeWritesSkillUsageTelemetry' -count=1),"#33,#127,#142,#334"
+server/internal/handler/chat.go,server-handler,high,semantic-review,(cd server && go test ./internal/handler -run 'PrivateChatConfig|GetProjectPrivateChat|SharedDiscussionSession' -count=1),"#63,#70,#365"
+server/internal/handler/comment.go,server-handler,high,semantic-review,(cd server && go test ./internal/handler -count=1),"#21; #24"
+server/internal/handler/connected_apps.go,server-handler,high,reattach-hook,(cd server && go test ./internal/handler -run 'TestConnectedApps_' -count=1),"#20; #70"
+server/internal/handler/daemon.go,server-handler,critical,semantic-review,(cd server && go test ./internal/handler -run 'TestStartClaimCancellationRace|TestStartClaimLostResponseAndOwnership|TestStartClaimReclaimedGeneration|TestClaimTaskByRuntime_MissingRuntimeOwnerCancelsAndRejects|TestAckTaskCancelled' -count=1) # planned: reconcile doc claims and TaskFailRequest proof with fork authorization and recovery,"#33,#64,#70,#116,#124,#127,#133,#145,#149,#166,#168,#169,#170,#334"
+server/internal/handler/daemon_test.go,server-handler,medium,semantic-review,(cd server && go test ./internal/handler -run 'TestStartClaimCancellationRace|TestStartClaimLostResponseAndOwnership|TestStartClaimReclaimedGeneration|TestClaimTaskByRuntime_MissingRuntimeOwnerCancelsAndRejects|TestAckTaskCancelled' -count=1),"#142; #145; #149; #166"
+server/internal/handler/file.go,server-handler,high,semantic-review,(cd server && go test ./internal/handler -run 'DraftAttachment|ToleratesMissing' -count=1),"#65,#70"
+server/internal/handler/handler.go,server-handler,medium,reattach-hook,(cd server && go build ./internal/handler),"#70,#147"
+server/internal/handler/handler_test.go,server-handler,medium,semantic-review,(cd server && go test ./internal/handler -count=1),#166
+server/internal/handler/issue.go,server-handler,high,semantic-review,(cd server && go test ./internal/handler -count=1),#80
+server/internal/handler/private_project_test.go,server-handler,medium,semantic-review,(cd server && go test ./internal/handler -count=1),#369
+server/internal/handler/project.go,server-handler,high,reattach-hook,(cd server && go test ./internal/handler -run 'ProjectChat|Presenter|Discussion' -count=1),"#62,#70"
+server/internal/handler/reserved_slugs.json,server-handler,low,union,pnpm generate:reserved-slugs,#46
+server/internal/handler/runtime_models.go,server-handler,high,semantic-review,(cd server && go test ./internal/handler -run 'ChatCatalog' -count=1),#61
+server/internal/handler/skill.go,server-handler,high,reattach-hook,(cd server && go test ./internal/handler -run 'TestUpdateSkill|TestAppealFlow|TestGetSkillMarket' -count=1),#54
+server/internal/handler/workspace.go,server-handler,high,reattach-hook,(cd server && go test ./internal/handler -run 'TestDeleteMember_RevokesTargetRuntimes|TestLeaveWorkspace_RevokesOwnRuntimes' -count=1),#325
+server/internal/handler/workspace_delete_manifest_test.go,server-handler,medium,semantic-review,(cd server && go test ./internal/handler -count=1),"#87,#324"
+server/internal/handler/workspace_revoke.go,server-handler,critical,semantic-review,(cd server && go test ./internal/handler -run 'TestRevokeMember_ClearsInvocationTargets|TestRevokeMember_InvocationTargetCleanupIsWorkspaceScoped|TestRevokeMemberSweepsPrivateViewsAndPreferences|TestPresenterRevokeFlow|TestPresenterMemberRemovalLinkage' -count=1),#70
+server/internal/inbox/registry.go,server-inbox,high,semantic-review,(cd server && go test ./internal/inbox -count=1),#22
+server/internal/integrations/lark/outcome_replier_test.go,server-integrations,low,union,(cd server && go test ./internal/integrations/lark -run TestLarkOutcomeReplierCommandOutcomesSendGuidance -count=1),#53
+server/internal/service/autopilot.go,server-service,critical,semantic-review,(cd server && go test ./internal/service -run 'TestAutopilotQuotaConcurrentAdmissionNeverExceedsLimit|TestAutopilotQuotaIdempotencyRecoversOrphanedReservation|TestAutopilotDispatchAdmitsClickerNotCreator|TestEnsureProjectChatSessionGreenFieldNoIssue|TestPersistMaturityReportCompletionIgnoresFollowUpTurns' -count=1),"#47,#64"
+server/internal/service/builtin_skills_test.go,server-service,medium,reattach-hook,(cd server && go test ./internal/service -run 'TestBuiltinSkillsConformToTemplate|TestBuiltinSkillPayloadCarriesNoSourceReferences|TestPlatformSkillCoversPlatformContracts' -count=1),#399
+server/internal/service/issue.go,server-service,high,semantic-review,(cd server && go test ./internal/service -count=1),"#64,#79,#370"
+server/internal/service/retry_deferred_test.go,server-service,medium,semantic-review,(cd server && go test ./internal/service -run 'TestMRecovery002|TestCreateRetryTaskFireAtControlsDeferral|TestRuntimeOfflineRetryWaitsForHealthyRuntime|TestFailTaskTraeDisconnectNeedsToolHistory' -count=1) # planned: verify both proof states and legacy reporters,#152
+server/internal/service/runtime_teardown.go,server-service,critical,semantic-review,(cd server && go test ./internal/service -count=1),#365
+server/internal/service/task.go,server-service,critical,semantic-review,(cd server && go test ./internal/service -run 'TestMRecovery002|TestCreateRetryTaskFireAtControlsDeferral|TestRuntimeOfflineRetryWaitsForHealthyRuntime|TestClaimTaskCrossAgentProjectSingleWriter|TestFailTaskTraeDisconnectNeedsToolHistory' -count=1) # planned: trace FailTaskWithTransition and bulk HandleFailedTasks/MaybeRetryFailedTask separately,"#32,#56,#62,#63,#69,#80,#94,#133,#152,#166,#170,#179,#205,#375,#378,#396"
+server/internal/service/task_agent_skills_test.go,server-service,medium,union,(cd server && go test ./internal/service -run 'TestLoadAgentSkills_GroupsBatchedFilesBySkillID|TestLoadAgentSkills_ReportsReadFailures|TestLoadAgentSkillBundles_FailsClosedOnReadFailure' -count=1),#54
+server/internal/service/workflow_squad_handoff.go,server-service,high,semantic-review,(cd server && go test ./internal/service -count=1),#22
+server/pkg/agent/agent.go,server-agent,high,reattach-hook,(cd server && go build ./pkg/agent),"#108,#109"
+server/pkg/agent/claude.go,server-agent,high,semantic-review,(cd server && go test ./pkg/agent -count=1),#2
+server/pkg/agent/models.go,server-agent,high,semantic-review,(cd server && go test ./pkg/agent -run 'ValidateChatConfig|ModelIDForCapabilityLookup|StaticCatalog|ChatConfig' -count=1),"#60,#111"
+server/pkg/agent/pi.go,server-agent,critical,semantic-review,(cd server && go test ./pkg/agent -run 'TestPiOutput|TestInvalidatePiSession|TestPiTurnErrorGuardExpire|TestPiExecuteRecoversFromTurnErrorDuringInFlightTool' -count=1),"#102,#108,#111,#358,#363,#400"
+server/pkg/agent/pi_test.go,server-agent,medium,semantic-review,(cd server && go test ./pkg/agent -run 'TestInvalidatePiSession|TestPiTurnErrorGuardExpire|TestPiExecuteRecoversFromTurnErrorDuringInFlightTool' -count=1),#400
+server/pkg/db/generated/agent.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),"#32,#94,#127,#205"
+server/pkg/db/generated/attachment.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),"#59; #65; #68"
+server/pkg/db/generated/autopilot.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),"#12; #22; #47; #55"
+server/pkg/db/generated/chat.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),"#20; #59; #68; #365"
+server/pkg/db/generated/chat_supplement.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),"#12; #22; #55"
+server/pkg/db/generated/issue.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),"#18; #21; #55; #59"
+server/pkg/db/generated/issue_workflow.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),#17
+server/pkg/db/generated/models.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),"#3; #7; #12; #17; #20; #22; #39; #41; #48; #54; #55; #59; #68; #163; #171; #172; #195; #198; #202; #220"
+server/pkg/db/generated/plugin.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),#54
+server/pkg/db/generated/project.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),"#17; #18; #21; #24"
+server/pkg/db/generated/project_member.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),#17
+server/pkg/db/generated/project_owner_recovery.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),#17
+server/pkg/db/generated/runtime.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),"#12; #22; #55"
+server/pkg/db/generated/search_index.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),#17
+server/pkg/db/generated/skill.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),#54
+server/pkg/db/generated/supplement.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),"#12; #22; #55"
+server/pkg/db/generated/task_cleanup.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),"#12; #22; #55"
+server/pkg/db/generated/wakeup.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),"#12; #22; #55"
+server/pkg/db/generated/workspace_delete.sql.go,database-codegen,medium,regenerate,make sqlc && (cd server && go build ./pkg/db/generated),#54
+server/pkg/db/queries/agent.sql,database-queries,high,semantic-review,make sqlc && (cd server && go build ./pkg/db/generated),"#12,#32,#56,#94,#127,#170,#205"
+server/pkg/db/queries/attachment.sql,database-queries,high,reattach-hook,make sqlc && (cd server && go build ./pkg/db/generated),"#59; #65; #68"
+server/pkg/db/queries/autopilot.sql,database-queries,high,semantic-review,make sqlc && (cd server && go build ./pkg/db/generated),#47
+server/pkg/db/queries/chat.sql,database-queries,high,semantic-review,make sqlc && (cd server && go build ./pkg/db/generated),"#68,#365"
+server/pkg/db/queries/issue.sql,database-queries,high,semantic-review,make sqlc && (cd server && go build ./pkg/db/generated),"#18; #21; #55; #59"
+server/pkg/db/queries/project.sql,database-queries,high,reattach-hook,make sqlc && (cd server && go build ./pkg/db/generated),"#17; #18; #21; #24"
+server/pkg/db/queries/skill.sql,database-queries,medium,union,make sqlc && (cd server && go build ./pkg/db/generated),#54
+server/pkg/db/queries/workspace_delete.sql,database-queries,high,reattach-hook,make sqlc && (cd server && go build ./pkg/db/generated),#54
+server/pkg/protocol/events.go,server-protocol,medium,union,(cd server && go build ./pkg/protocol),"#23,#53"
+server/pkg/protocol/messages.go,server-protocol,medium,union,(cd server && go build ./pkg/protocol) # planned: doc-comment capability and TaskFailRequest no-tool proof coexist with fork protocol,"#70,#133,#149,#396"
+server/pkg/redact/redact.go,server-security,high,semantic-review,(cd server && go test ./pkg/redact -count=1),#54
+server/pkg/redact/redact_test.go,server-security,medium,union,(cd server && go test ./pkg/redact -count=1),#54
+server/pkg/taskfailure/classify.go,server-taskfailure,high,semantic-review,(cd server && go test ./pkg/taskfailure -run 'TestTraePromptStreamDisconnect' -count=1) # planned: confirmed disconnect classification does not itself authorize retry,#152
+server/pkg/taskfailure/classify_test.go,server-taskfailure,medium,union,(cd server && go test ./pkg/taskfailure -count=1),#152
+server/sqlc.yaml,database-codegen,medium,union,make sqlc,#68
+packages/views/locales/ru/squads.json,localization,low,union,pnpm --filter @multica/views test -- locales/parity.test.ts # planned: retain fork toolbar:{} and upstream handoff copy; before merge extend candidate ledger #397 to include this path and field,#397
+server/internal/daemon/terminal_report_queue_test.go,server-daemon,medium,semantic-review,(cd server && go test ./internal/daemon -run 'TestTerminalReportReplaysAfterDaemonRestart|TestMRecovery003|TestMRecovery004' -count=1) && (cd server && go test ./internal/service -run TestFailTaskTraeDisconnectNeedsToolHistory -count=1) # planned: preserve both recovery and no-tool proof; trace all retry callers,#146

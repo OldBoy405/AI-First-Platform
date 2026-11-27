@@ -1,0 +1,372 @@
+# agent_spec.yaml — Agent verification specification for the upstream sync
+meta:
+  task_id: "2026-11-24-upstream-sync-92a4e450f"
+  change_id: "2026-11-24-upstream-sync-92a4e450f"
+  task_type: code
+  system: "Multica Go backend、pnpm/Turbo 前端与 PostgreSQL 迁移链"
+  preconditions:
+    - "新目标 BUILD 与验证在 Gate 1/2 重审批准后创建的独立 worktree 同步分支进行；它须不同于保留未提交候选和合并状态的旧目标 worktree，并在开始新候选前记录旧候选 HEAD、MERGE_HEAD、索引及未提交文件内容，供之后比对。最终 merge commit 仅在另获授权后生成，BASE=ff41e7a77010fcac63f9d1e7244161fe99b6b69e、FORK=fa5b28c38000a089e575b13cf1be83c6eb76b562、UPSTREAM=b5e6204b00dd2a0896f73d1f458052910fc25c48 均可解析，工作树仅允许已验证的生成物或台账差异。"
+    - "依赖已按 pnpm-lock.yaml 安装；Go 工具链与仓库版本一致；bash 可用于 scripts/test-go.sh。CP-12 另需原生 Windows 和可访问同一候选树的 Linux 环境及 Go；不可用则报告阻塞，不自动安装或联网。"
+    - "数据库相关检查只使用本轮隔离 PostgreSQL 数据库或隔离 schema，绝不连接已部署业务库；整个回退请求期间无并发业务写入。"
+    - "gate2-decision-matrix.csv/.md 已按新目标更新并覆盖 244 个共同修改路径；新候选 CUSTOM-LEDGER.md 已在合并前为 #397 补记 packages/views/locales/ru/squads.json，且已记录本候选。"
+    - "主 checkout 的未跟踪文件 NUL 保持原样；不得执行 push、部署、服务重启或已部署库 schema_migrations 写入。"
+steps:
+  - id: "CP-1"
+    description: "核验新目标双父合并、32 提交及 561 文件增量、244 路径矩阵、旧候选保留和台账同次证据。"
+    action: 'node --test "../AI First Platform/projects/multica/changes/2026-11-24-upstream-sync-92a4e450f/upstream-sync-contract.test.mjs"'
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "tests 4"
+      - type: stdout_contains
+        expected: "pass 4"
+      - type: stdout_contains
+        expected: "decision-matrix rows=244"
+      - type: stdout_contains
+        expected: "decision-matrix ledger_gaps=0"
+      - type: stdout_contains
+        expected: "merge first_parent=fa5b28c38000a089e575b13cf1be83c6eb76b562 second_parent=b5e6204b00dd2a0896f73d1f458052910fc25c48"
+      - type: stdout_contains
+        expected: "upstream_increment_commits=32 changed_files=561"
+      - type: stdout_contains
+        expected: "upstream_intersection=244 mobile_files=85"
+      - type: stdout_contains
+        expected: "candidate_worktree_distinct=true old_candidate_preserved=true"
+      - type: stdout_contains
+        expected: "ru_squads_empty_parity_ledger=397"
+      - type: stdout_contains
+        expected: "NUL untracked=true"
+  - id: "CP-2"
+    description: "从 SQL 与治理真源重跑生成器，并确认 generated 目录没有未提交漂移。"
+    action: 'go -C server run github.com/sqlc-dev/sqlc/cmd/sqlc@v1.31.1 generate && node server/internal/governance/gen/generate-transitions.mjs && node server/internal/governance/gen/generate-gate-nodes.mjs && node -e "const{execFileSync}=require(\"child_process\");const s=execFileSync(\"git\",[\"status\",\"--porcelain\",\"--\",\"server/pkg/db/generated\",\"server/ee/projectfolder/folderdb\",\"server/internal/governance\"],{encoding:\"utf8\"}).trim();if(s)throw Error(s);process.stdout.write(\"generated-drift=0\n\")"'
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "generated-drift=0"
+  - id: "CP-3"
+    description: "核验 65 个 fork 迁移整体顺延、up/down 配对和并发索引清理、hook 与 condition 注册。"
+    action: 'go -C server test ./internal/migrations -run "^TestUpstreamSyncMigrationContract$" -count=1 -v'
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "--- PASS: TestUpstreamSyncMigrationContract"
+      - type: stdout_contains
+        expected: "fork_range=665-729 offset=89 merged_range=754-818 migration_count=65 upstream_range=665-753"
+      - type: stdout_contains
+        expected: "old_fork_mapped_versions=748:755,754:761,755:762,782:789"
+      - type: stdout_contains
+        expected: "direction_pairs=65 cleanup_registry=complete"
+      - type: stdout_contains
+        expected: "hook_condition_registry=complete"
+  - id: "CP-4"
+    description: "核验 origin 回退预检：非法/不兼容 origin 与 project-chat 唯一索引回退在首个 down 前被拒绝，origin 枚举源码并集；真实 BASE..FORK 升级夹具由 CP-6 单独覆盖（该测试占用两个一次性空库，一次 run 内不能重复执行）。"
+    action: 'go -C server test ./cmd/migrate ./internal/migrations -run "^(TestUpstreamSyncOriginMigrationSource|TestOriginRollbackPreflight|TestProjectChatRollbackPreflight)$" -count=1 -v'
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "--- PASS: TestUpstreamSyncOriginMigrationSource"
+      - type: stdout_contains
+        expected: "--- PASS: TestOriginRollbackPreflight"
+      - type: stdout_contains
+        expected: "--- PASS: TestProjectChatRollbackPreflight"
+      - type: stdout_contains
+        expected: "origin_rollback_preflight_cases=14 rejected=7"
+  - id: "CP-5"
+    description: "在隔离空库验证 818–754 限定范围迁移回环和上游 665–753 版本保留，不宣称多条 down 原子或业务库回环安全。"
+    action: 'go -C server test ./cmd/migrate -run "^TestUpstreamSyncMigrationRoundTrip$" -count=1 -v'
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "--- PASS: TestUpstreamSyncMigrationRoundTrip"
+      - type: stdout_contains
+        expected: "head=818 roundtrip=up-down-up"
+      - type: stdout_contains
+        expected: "down_range=818-754"
+      - type: stdout_contains
+        expected: "upstream_range=665-753 upstream_versions_preserved=true"
+      - type: stdout_contains
+        expected: "duplicate_versions=0"
+  - id: "CP-6"
+    description: "在独立真实 BASE..FORK 夹具验证账本修复、升级及 superseded 668 安全回退。"
+    action: 'go -C server test ./cmd/migrate -run "^TestUpstreamSyncInstalledVersionMapping$" -count=1 -v'
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "--- PASS: TestUpstreamSyncInstalledVersionMapping"
+      - type: stdout_contains
+        expected: "fixture_isolation=true"
+      - type: stdout_contains
+        expected: "naive_mapping_fails_at=668"
+      - type: stdout_contains
+        expected: "renamed_rows=63 offset=89 legacy_prefixed_rows=2"
+      - type: stdout_contains
+        expected: "legacy_applied_at_preserved=true"
+      - type: stdout_contains
+        expected: "fork_replay_versions=761,762 upstream_668=superseded"
+      - type: stdout_contains
+        expected: "origin_values=11 origin_validated=true"
+      - type: stdout_contains
+        expected: "project_origin_rows_preserved=true"
+      - type: stdout_contains
+        expected: "superseded_668_rollback_rejected=true"
+      - type: stdout_contains
+        expected: "superseded_668_down_operations=0"
+      - type: stdout_contains
+        expected: "superseded_668_data_and_ledger_unchanged=true"
+      - type: stdout_contains
+        expected: "superseded_668_schema_migrations_unchanged_including_applied_at=true"
+      - type: stdout_contains
+        expected: "superseded_668_project_origins_tested=2"
+      - type: stdout_contains
+        expected: "predecessor_668=9_not_valid 667=8_validated"
+      - type: stdout_contains
+        expected: "weixin_667_rollback_rejected=true"
+      - type: stdout_contains
+        expected: "head=818 second_up_noop=true"
+  - id: "CP-7"
+    description: "核验 wakeup 授权在副作用前拒绝，以及 teardown 的新旧资源清理顺序。"
+    action: 'go -C server test ./internal/daemon ./internal/service -run "^(TestExecutionAdmission.*|TestRuntimeTeardownMergeCleanupOrder|TestRuntimeTeardownMergeRollbackAndSharedSession)$" -count=1 -v'
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "--- PASS: TestExecutionAdmissionMissingConsumptionReceiptRefuses"
+      - type: stdout_contains
+        expected: "--- PASS: TestExecutionAdmissionHeadMismatchRefuses"
+      - type: stdout_contains
+        expected: "--- PASS: TestExecutionAdmissionRevocationRefuses"
+      - type: stdout_contains
+        expected: "wakeup_refused_before_side_effects=true"
+      - type: stdout_contains
+        expected: "--- PASS: TestRuntimeTeardownMergeCleanupOrder/success"
+      - type: stdout_contains
+        expected: "--- PASS: TestRuntimeTeardownMergeRollbackAndSharedSession/success"
+      - type: stdout_contains
+        expected: "teardown_order=chat_draft_restore,chat_wakeup,builder_draft,private_session"
+      - type: stdout_contains
+        expected: "teardown_stops_on_error=true failed_step="
+      - type: stdout_contains
+        expected: "teardown_shared_session_preserved=true private_rows=0"
+      - type: stdout_contains
+        expected: "teardown_rollback_rows_kept=true shared_session_still_bound=true"
+  - id: "CP-8"
+    description: "核验目录锁等待取消、task slot 重取和 retry child/agent enqueue 锁。"
+    action: 'go -C server test ./internal/daemon ./internal/service ./internal/handler ./pkg/taskfailure -run "^(TestHandleTask_LocalDirectoryWaitCancellation|TestTaskSlotLeaseReacquiresCurrentIndex|TestTaskSlotLeaseCancelledAcquireConservesCapacity|TestRetryPreservesChildAcrossRuntimeBindingChanges|TestTraePromptStreamDisconnect|TestFailTaskTraeDisconnectNeedsToolHistory|TestTaskSupplementClaimStartReplay|TestTaskSupplementNegotiationFailsClosed|TestChatSupplementSendClaimAck|TestChatSupplementFallbacks)$" -count=1 -v'
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "--- PASS: TestHandleTask_LocalDirectoryWaitCancellation"
+      - type: stdout_contains
+        expected: "--- PASS: TestTaskSlotLeaseReacquiresCurrentIndex"
+      - type: stdout_contains
+        expected: "--- PASS: TestTaskSlotLeaseCancelledAcquireConservesCapacity"
+      - type: stdout_contains
+        expected: "--- PASS: TestRetryPreservesChildAcrossRuntimeBindingChanges"
+      - type: stdout_contains
+        expected: "--- PASS: TestTraePromptStreamDisconnect"
+      - type: stdout_contains
+        expected: "--- PASS: TestFailTaskTraeDisconnectNeedsToolHistory"
+      - type: stdout_contains
+        expected: "--- PASS: TestTaskSupplementClaimStartReplay"
+      - type: stdout_contains
+        expected: "--- PASS: TestTaskSupplementNegotiationFailsClosed"
+      - type: stdout_contains
+        expected: "--- PASS: TestChatSupplementSendClaimAck"
+      - type: stdout_contains
+        expected: "--- PASS: TestChatSupplementFallbacks"
+      - type: stdout_contains
+        expected: "slot_reacquired=true"
+      - type: stdout_contains
+        expected: "retry_task_delta=1"
+  - id: "CP-9"
+    description: "核验 terminal report 围栏、health 快照及 #146 结构化恢复与上游 no_tool_calls_started 的组合。"
+    action: 'go -C server test ./internal/daemon -run "^(TestTerminalReportStorePreservesClaimTuple|TestTerminalReportStoreKeepsDistinctGenerations|TestTerminalReportDeliversTwoGenerationsConcurrently|TestMRecovery003|TestMRecovery004|TestTerminalReportReplaysAfterDaemonRestart|TestUpstreamSyncRecoveryProofAndGeneration)$" -count=1 -v'
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "--- PASS: TestTerminalReportStorePreservesClaimTuple"
+      - type: stdout_contains
+        expected: "--- PASS: TestTerminalReportStoreKeepsDistinctGenerations"
+      - type: stdout_contains
+        expected: "--- PASS: TestTerminalReportDeliversTwoGenerationsConcurrently"
+      - type: stdout_contains
+        expected: "--- PASS: TestMRecovery003"
+      - type: stdout_contains
+        expected: "--- PASS: TestMRecovery004"
+      - type: stdout_contains
+        expected: "--- PASS: TestTerminalReportReplaysAfterDaemonRestart"
+      - type: stdout_contains
+        expected: "--- PASS: TestUpstreamSyncRecoveryProofAndGeneration"
+      - type: stdout_contains
+        expected: "recovery_replay: pending=1 delivered=0 sends=0 no_tool_calls_started=true"
+  - id: "CP-10"
+    description: "核验私有实时事件隔离和 revocation 对 presenter、socket、guest demotion 的覆盖。"
+    action: 'go -C server test ./cmd/server ./internal/handler -run "^(TestChatRealtimeIsPrivateToSessionOwner|TestRevokeMember_ClearsInvocationTargets|TestRevokeMember_InvocationTargetCleanupIsWorkspaceScoped|TestUpstreamSyncGuestDemotionRevokesPresenter|TestChatSessionTaskTokenOwnerAccess)$" -count=1 -v'
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "--- PASS: TestChatRealtimeIsPrivateToSessionOwner"
+      - type: stdout_contains
+        expected: "--- PASS: TestRevokeMember_ClearsInvocationTargets"
+      - type: stdout_contains
+        expected: "--- PASS: TestUpstreamSyncGuestDemotionRevokesPresenter"
+      - type: stdout_contains
+        expected: "--- PASS: TestRevokeMember_InvocationTargetCleanupIsWorkspaceScoped"
+      - type: stdout_contains
+        expected: "--- PASS: TestChatSessionTaskTokenOwnerAccess"
+      - type: stdout_contains
+        expected: "cross_session_events=0"
+      - type: stdout_contains
+        expected: "guest_demotion_targets_cleaned=true cannot_invoke=true"
+      - type: stdout_contains
+        expected: "foreign_workspace_targets_preserved=true"
+  - id: "CP-11"
+    description: "核验 autopilot canonical request 重放复用同一 run、每个 run 只建一个 task、metering 只结算一次，并保持项目聊天与私有项目语义。"
+    action: 'go -C server test ./internal/service ./internal/handler -run "^(TestAutopilotQuotaUnmeteredRunIgnoresFullQuota|TestAutopilotQuotaReconcilerSettlesTerminalOnlyOnce|TestAutopilotDispatch_PrivateProjectNeedsTheRunsHuman|TestEnsureProjectChatSessionGreenFieldNoIssue|TestAutopilotQuotaRequestKeySharedAcrossMeteredAndUnmeteredRuns)$" -count=1 -v'
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "--- PASS: TestAutopilotQuotaUnmeteredRunIgnoresFullQuota"
+      - type: stdout_contains
+        expected: "--- PASS: TestAutopilotQuotaReconcilerSettlesTerminalOnlyOnce"
+      - type: stdout_contains
+        expected: "--- PASS: TestAutopilotDispatch_PrivateProjectNeedsTheRunsHuman"
+      - type: stdout_contains
+        expected: "--- PASS: TestEnsureProjectChatSessionGreenFieldNoIssue"
+      - type: stdout_contains
+        expected: "autopilot_run_reused=true metering_decisions=1"
+      - type: stdout_contains
+        expected: "metering_settlements=1 replicas=2"
+      - type: stdout_contains
+        expected: "--- PASS: TestAutopilotQuotaRequestKeySharedAcrossMeteredAndUnmeteredRuns"
+      - type: stdout_contains
+        expected: "autopilot_tasks_after_retry=1,1 runs=2"
+  - id: "CP-12"
+    description: "核验 Pi 双平台清理和输出预算，以及仅 POSIX 支持的 Trae/Hermes 假进程测试。"
+    action: 'node scripts/test-upstream-sync-pi-platform.mjs'
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "--- PASS: TestPiCleanupDetachedTool"
+      - type: stdout_contains
+        expected: "--- PASS: TestPiCleanupSuccessfulBackgroundServiceSurvives"
+      - type: stdout_contains
+        expected: "--- PASS: TestPiExecuteReportsRefusedResume"
+      - type: stdout_contains
+        expected: "--- PASS: TestTraecliDisconnectToolHistory"
+      - type: stdout_contains
+        expected: "--- PASS: TestHermesSupplementSteersActiveTurn"
+      - type: stdout_contains
+        expected: "--- PASS: TestHermesSupplementRequiresAcknowledgement"
+      - type: stdout_contains
+        expected: "--- PASS: TestHermesSupplementCancelsSteerThatMissedTheTurn"
+      - type: stdout_contains
+        expected: "--- PASS: TestHermesSupplementWaitsForAdvertisedCommand"
+      - type: stdout_contains
+        expected: "--- PASS: TestHermesSupplementNotExposedWithoutNegotiation"
+      - type: stdout_contains
+        expected: "--- PASS: TestHermesSupplementStartsOnlyOnTurnActivity"
+      - type: stdout_contains
+        expected: "--- PASS: TestUpstreamSyncTrackedPiSkillIdentity"
+      - type: stdout_contains
+        expected: "--- PASS: TestPiOutputDrainBoundsContinuouslyWritingDescendant"
+      - type: stdout_contains
+        expected: "platform_linux_cleanup_and_resume=passed"
+      - type: stdout_contains
+        expected: "platform_windows_pi_output=passed"
+      - type: stdout_contains
+        expected: "platform_commit_match=true"
+  - id: "CP-13"
+    description: "在最终候选的 Linux LF 容器检出执行脚本、前端与 Go race 全量门禁。Windows 检出上的同链失败（CRLF/macOS 脚本断言、Unix 权限断言）与冻结基线同因，不作为该门禁环境。"
+    action: "node scripts/test-upstream-sync-cp13-linux.mjs"
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "cp13_linux=passed"
+      - type: stdout_contains
+        expected: "cp13_commit_match=true"
+      - type: stdout_contains
+        expected: "# pass"
+      - type: stdout_contains
+        expected: "Tasks:"
+      - type: stdout_contains
+        expected: "github.com/multica-ai/multica/server/internal/daemon"
+      - type: stdout_contains
+        expected: "github.com/multica-ai/multica/server/internal/migrations"
+  - id: "CP-14"
+    description: "在最终候选执行 mobile 独立 typecheck、lint 和 test 门禁。"
+    action: "pnpm --filter @multica/mobile typecheck && pnpm --filter @multica/mobile lint && pnpm --filter @multica/mobile test"
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "Test Files"
+      - type: stdout_contains
+        expected: "Tests"
+  - id: "CP-15"
+    description: "核验讨论晋升的私有项目访问、撤权重放、幂等与失败零残留；Issue 数量限额通过合并代码审查对照上游。"
+    action: 'go -C server test ./internal/handler ./internal/service -run "^(TestPromoteProjectDiscussionPrivateProjectAccess|TestPromoteProjectDiscussionForbiddenNonMember|TestPromoteProjectDiscussionSelectionAndErrorMatrix|TestPromoteDiscussionCreateAndReplay|TestCreateInTxPromotionRunFailureZeroResidue)$" -count=1 -v'
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "--- PASS: TestPromoteProjectDiscussionPrivateProjectAccess"
+      - type: stdout_contains
+        expected: "--- PASS: TestPromoteProjectDiscussionForbiddenNonMember"
+      - type: stdout_contains
+        expected: "--- PASS: TestPromoteProjectDiscussionSelectionAndErrorMatrix"
+      - type: stdout_contains
+        expected: "--- PASS: TestPromoteDiscussionCreateAndReplay"
+      - type: stdout_contains
+        expected: "--- PASS: TestCreateInTxPromotionRunFailureZeroResidue"
+      - type: stdout_contains
+        expected: "private_promotion_nonmember=404 authorized=201 revoked_replay=404"
+      - type: stdout_contains
+        expected: "private_promotion_issue_and_reservation_counts=0:0,1:1,1:1"
+      - type: stdout_contains
+        expected: "promotion_replay_reused=true"
+      - type: stdout_contains
+        expected: "failure_residue=0"
+  - id: "CP-16"
+    description: "核验附件草稿范围收窄：成员未绑定上传对工作区成员可读且不被清理，已移除上传者的未绑定行按上游保留且可读，访客未绑定草稿保持上传者私有并在严格超过 168h 后清理，访客草稿不可发布为头像，绑定竞态语义不变。"
+    action: 'go -C server test ./internal/handler ./internal/service -run "^(TestDraftAttachmentGuestScope|TestDraftAttachmentDownloadGuestScope|TestDraftAttachmentRemovedUploaderKeepsVisibility|TestAcceptAvatarURL_RejectsGuestDraft|TestSweepChatDraftAttachmentsAgeBoundary|TestSweepChatDraftAttachmentsGuestScope|TestSweepChatDraftAttachmentsBindRaceDoesNotDeleteObject)$" -count=1 -v'
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: "--- PASS: TestDraftAttachmentGuestScope"
+      - type: stdout_contains
+        expected: "--- PASS: TestDraftAttachmentDownloadGuestScope"
+      - type: stdout_contains
+        expected: "--- PASS: TestDraftAttachmentRemovedUploaderKeepsVisibility"
+      - type: stdout_contains
+        expected: "--- PASS: TestAcceptAvatarURL_RejectsGuestDraft"
+      - type: stdout_contains
+        expected: "--- PASS: TestSweepChatDraftAttachmentsGuestScope"
+      - type: stdout_contains
+        expected: "--- PASS: TestSweepChatDraftAttachmentsBindRaceDoesNotDeleteObject"
+      - type: stdout_contains
+        expected: "draft_scope: member_unbound_other=200 guest_unbound_other=404 guest_delete_other=404"
+      - type: stdout_contains
+        expected: "draft_scope: removed_uploader_unbound_other=200"
+      - type: stdout_contains
+        expected: "--- PASS: TestSweepChatDraftAttachmentsAgeBoundary"
+      - type: stdout_contains
+        expected: "sweep_scope: member_retained=1 guest_swept=1 removed_retained=1"
+rollback:
+  steps:
+    - "merge commit 前失败时，先保存冲突矩阵和日志，再经用户确认执行 git merge --abort；不得使用 reset --hard。"
+    - "merge commit 后失败时保留候选和证据，不自动 revert、push、部署或修改运行中库。"
+    - "隔离测试数据库由本轮生命周期脚本回收；不得删除或改写共享业务数据库。"
