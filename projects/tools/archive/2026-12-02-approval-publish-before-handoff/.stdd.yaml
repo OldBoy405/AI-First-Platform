@@ -1,0 +1,329 @@
+approval_receipts:
+- confirmed_actor: ai
+  confirmed_at: '2026-12-03T00:13:21'
+  confirmed_by: dialog
+  confirmed_evidence: 用户：确认全部，长程
+  note: reapproved
+  prior_input_fingerprint: d2272fa5abf751153e81192f11bfc4f6e35412a743b9f8a0082ec40569206f42
+  prior_input_manifest_json: '[{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"raw","logical_path":"canonical/.canon-index.yaml","project_id":"tools","projection_version":"v4","sha256":"4aa4034fa43fb836e3f349739957f9c310ef6764aad1475b2dfa91ed63ea0827"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"projection","logical_path":"canonical/proposals/2026-12-02-approval-publish-before-handoff.yaml","project_id":"tools","projection_version":"v4","sha256":"ce5789730c4562c6cb7db6576bee54673400df764c9bbc2f955d15897e1820cb"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"raw","logical_path":"canonical/specs/agent/approval-publish-before-handoff.yaml","project_id":"tools","projection_version":"v4","sha256":"6a7dcb644a29647f7ab8ed5e9a731d4ec5e5d285c801ebf7e369d35662be7db7"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"raw","logical_path":"canonical/specs/code/crctl-approval-grant-consumption.yaml","project_id":"tools","projection_version":"v4","sha256":"cac91ae47827781b62847597dbb44df4cce00e29cccd39e5f07c87d8ef3c8f21"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"raw","logical_path":"design.md","project_id":"tools","projection_version":"v4","sha256":"a85210a28b620f910510a26db313dbaadcf369b9bc1aabbaace430787a9cd9a4"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"projection","logical_path":"proposal.md","project_id":"tools","projection_version":"v4","sha256":"c95bd5b843b71dfc458ba40d5d4de02a91cb8b6c64cd1643f04179a3a85f9af2"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"raw","logical_path":"specs/crctl-approval-grant-consumption/spec.md","project_id":"tools","projection_version":"v4","sha256":"596d312acf29927925e53ea163b8f0d62bc584febb55f91f923038b3876677db"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"inputs":[{"path":"skills/shared/crctl/scripts/crctl.mjs","root":"project"},{"path":"skills/shared/crctl/scripts/lib/workspace-transactions.mjs","root":"project"},{"path":"skills/shared/controlled-shell/rules.json","root":"project"},{"path":"skills/shared/crctl/scripts/test/crctl.test.mjs","root":"project"},{"path":"skills/shared/crctl/scripts/test/contract-scan.test.mjs","root":"project"},{"path":"skills/shared/crctl/scripts/test/gate-registry.json","root":"project"},{"path":"skills/shared/crctl/scripts/test/suite-gate.mjs","root":"project"},{"path":"README.md","root":"project"},{"path":"ARCHITECTURE.md","root":"project"},{"path":"skills/sync/push-progress/SKILL.md","root":"project"},{"path":"skills/requirement/approve-requirement/SKILL.md","root":"project"},{"path":"skills/develop/approve-tech-design/SKILL.md","root":"project"},{"path":"skills/develop/approve-dev-start/SKILL.md","root":"project"},{"path":"skills/develop/approve-code/SKILL.md","root":"project"},{"path":"agents/dev-agent.md","root":"project"},{"path":"agents/cr-coordinator-agent.md","root":"project"},{"path":"agents/delivery-agent.md","root":"project"},{"path":"config.d/quality.yaml","root":"data"}],"kind":"raw","logical_path":"test-plan.md","project_id":"tools","projection_version":"v4","sha256":"d2a8a0e11c0a362ede6e167e95b4d39c0c54ebbbde97929671f8cf39d813eebf"}]'
+  receipt_id: gate2-2026-12-03T00:13:21
+  recorded_at: '2026-12-03T01:28:15'
+  status: superseded
+- confirmed_actor: ai
+  confirmed_at: '2026-12-03T01:45:41'
+  confirmed_by: dialog
+  confirmed_evidence: 确认 Gate 3，提交
+  note: reapproved
+  prior_input_fingerprint: 8efd513055c6c8e939a42ed52c693a03179f461757571fc7e11f606706c47d79
+  prior_input_manifest_json: '[{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"projection","logical_path":".stdd.yaml","project_id":"tools","projection_version":"v4","sha256":"11c38e002aeae966b5d69cc4bad44a95ca328d739b4a2f5986843dca32d0d45e"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"raw","logical_path":"canonical/.canon-index.yaml","project_id":"tools","projection_version":"v4","sha256":"4aa4034fa43fb836e3f349739957f9c310ef6764aad1475b2dfa91ed63ea0827"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"projection","logical_path":"canonical/proposals/2026-12-02-approval-publish-before-handoff.yaml","project_id":"tools","projection_version":"v4","sha256":"ce5789730c4562c6cb7db6576bee54673400df764c9bbc2f955d15897e1820cb"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"raw","logical_path":"canonical/specs/agent/approval-publish-before-handoff.yaml","project_id":"tools","projection_version":"v4","sha256":"6a7dcb644a29647f7ab8ed5e9a731d4ec5e5d285c801ebf7e369d35662be7db7"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"raw","logical_path":"canonical/specs/code/crctl-approval-grant-consumption.yaml","project_id":"tools","projection_version":"v4","sha256":"cac91ae47827781b62847597dbb44df4cce00e29cccd39e5f07c87d8ef3c8f21"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"raw","logical_path":"design.md","project_id":"tools","projection_version":"v4","sha256":"a85210a28b620f910510a26db313dbaadcf369b9bc1aabbaace430787a9cd9a4"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"projection","logical_path":"proposal.md","project_id":"tools","projection_version":"v4","sha256":"c95bd5b843b71dfc458ba40d5d4de02a91cb8b6c64cd1643f04179a3a85f9af2"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"raw","logical_path":"specs/crctl-approval-grant-consumption/spec.md","project_id":"tools","projection_version":"v4","sha256":"596d312acf29927925e53ea163b8f0d62bc584febb55f91f923038b3876677db"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"inputs":[{"path":"skills/shared/crctl/scripts/crctl.mjs","root":"project"},{"path":"skills/shared/crctl/scripts/lib/workspace-transactions.mjs","root":"project"},{"path":"skills/shared/controlled-shell/rules.json","root":"project"},{"path":"skills/shared/crctl/scripts/test/crctl.test.mjs","root":"project"},{"path":"skills/shared/crctl/scripts/test/contract-scan.test.mjs","root":"project"},{"path":"skills/shared/crctl/scripts/test/gate-registry.json","root":"project"},{"path":"skills/shared/crctl/scripts/test/suite-gate.mjs","root":"project"},{"path":"README.md","root":"project"},{"path":"ARCHITECTURE.md","root":"project"},{"path":"skills/sync/push-progress/SKILL.md","root":"project"},{"path":"skills/requirement/approve-requirement/SKILL.md","root":"project"},{"path":"skills/develop/approve-tech-design/SKILL.md","root":"project"},{"path":"skills/develop/approve-dev-start/SKILL.md","root":"project"},{"path":"skills/develop/approve-code/SKILL.md","root":"project"},{"path":"agents/dev-agent.md","root":"project"},{"path":"agents/cr-coordinator-agent.md","root":"project"},{"path":"agents/delivery-agent.md","root":"project"},{"path":"config.d/quality.yaml","root":"data"}],"kind":"raw","logical_path":"test-plan.md","project_id":"tools","projection_version":"v4","sha256":"ceb7e2d2ceb5b27625877fdf6676f5ae6a3dad0df6e665570292d1ea420adf41"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"raw","logical_path":"test-report.md","project_id":"tools","projection_version":"v4","sha256":"38259a3b25d246021f99d432ed098338397af64b2968bc5aa559c5327408df32"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"raw","logical_path":"validation/runs/207e23d1-06d5-42ee-b605-29b99e19d074/agent-verification-report.md","project_id":"tools","projection_version":"v4","sha256":"bc590833c04b56535316b50b3011681796e0bcc931293a694ccda4e7ef597626"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"projection","logical_path":"validation/runs/207e23d1-06d5-42ee-b605-29b99e19d074/inputs/agent-specs/approval-publish-before-handoff.yaml","project_id":"tools","projection_version":"v4","sha256":"cea81b3bf4b8f83350119a8bbaeb1df41f6684058227b4012f00dedc73ee7cbb"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"projection","logical_path":"validation/runs/207e23d1-06d5-42ee-b605-29b99e19d074/inputs/config.yaml","project_id":"tools","projection_version":"v4","sha256":"6533bfe04c6d3b0896098955bddef3505350644ee9b1a4b7c4143f5dabd26f63"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"raw","logical_path":"validation/runs/207e23d1-06d5-42ee-b605-29b99e19d074/inputs/test-plan.md","project_id":"tools","projection_version":"v4","sha256":"356cea8c063ef0ca034cac781f0139bf544315f9d8bbe2cd2391d1769e47c8f4"},{"change_id":"2026-12-02-approval-publish-before-handoff","child_id":null,"kind":"projection","logical_path":"validation/runs/207e23d1-06d5-42ee-b605-29b99e19d074/tc-evidence.json","project_id":"tools","projection_version":"v4","sha256":"28a3c90a318a265290aacd16b86a9e7eae680a7c51c1c54a8a0a221debbcc11a"}]'
+  receipt_id: gate3-2026-12-03T01:45:41
+  recorded_at: '2026-12-03T15:05:08'
+  status: superseded
+change_id: 2026-12-02-approval-publish-before-handoff
+complexity_score: 8
+current_phase: deliver
+last_modified: '2026-12-03T15:05:09.095854'
+long_range:
+  enabled: true
+  mode: full_auto
+  pre_auth_completed: true
+  pre_auth_evidence: 用户：确认全部，长程
+  pre_auth_timestamp: '2026-12-03T00:13:36.608074'
+mode: thorough
+phases:
+  build:
+    confirmed_actor: ai
+    confirmed_at: '2026-12-03T15:05:08'
+    confirmed_by: dialog
+    confirmed_evidence: 确认 Gate 3 重签，并提交上述记录仓增量
+    input_fingerprint: 87996c8d5148f1df74e4c4f480077a48aa9994d7f18a6c95ab28b6ae708dc2b9
+    input_manifest:
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: projection
+      logical_path: .stdd.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 621f77a10b0a3daf2a188db103253cbcbace2711cbf5ac8dc89ec71bc4330070
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: raw
+      logical_path: canonical/.canon-index.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 4aa4034fa43fb836e3f349739957f9c310ef6764aad1475b2dfa91ed63ea0827
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: projection
+      logical_path: canonical/proposals/2026-12-02-approval-publish-before-handoff.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: ce5789730c4562c6cb7db6576bee54673400df764c9bbc2f955d15897e1820cb
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/agent/approval-publish-before-handoff.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 6a7dcb644a29647f7ab8ed5e9a731d4ec5e5d285c801ebf7e369d35662be7db7
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/code/crctl-approval-grant-consumption.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: cac91ae47827781b62847597dbb44df4cce00e29cccd39e5f07c87d8ef3c8f21
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: raw
+      logical_path: design.md
+      project_id: tools
+      projection_version: v4
+      sha256: a85210a28b620f910510a26db313dbaadcf369b9bc1aabbaace430787a9cd9a4
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: projection
+      logical_path: proposal.md
+      project_id: tools
+      projection_version: v4
+      sha256: c95bd5b843b71dfc458ba40d5d4de02a91cb8b6c64cd1643f04179a3a85f9af2
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: raw
+      logical_path: specs/crctl-approval-grant-consumption/spec.md
+      project_id: tools
+      projection_version: v4
+      sha256: 596d312acf29927925e53ea163b8f0d62bc584febb55f91f923038b3876677db
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      inputs:
+      - path: skills/shared/crctl/scripts/crctl.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/lib/workspace-transactions.mjs
+        root: project
+      - path: skills/shared/controlled-shell/rules.json
+        root: project
+      - path: skills/shared/crctl/scripts/test/crctl.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/contract-scan.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/gate-registry.json
+        root: project
+      - path: skills/shared/crctl/scripts/test/suite-gate.mjs
+        root: project
+      - path: README.md
+        root: project
+      - path: ARCHITECTURE.md
+        root: project
+      - path: skills/sync/push-progress/SKILL.md
+        root: project
+      - path: skills/requirement/approve-requirement/SKILL.md
+        root: project
+      - path: skills/develop/approve-tech-design/SKILL.md
+        root: project
+      - path: skills/develop/approve-dev-start/SKILL.md
+        root: project
+      - path: skills/develop/approve-code/SKILL.md
+        root: project
+      - path: agents/dev-agent.md
+        root: project
+      - path: agents/cr-coordinator-agent.md
+        root: project
+      - path: agents/delivery-agent.md
+        root: project
+      - path: config.d/quality.yaml
+        root: data
+      kind: raw
+      logical_path: test-plan.md
+      project_id: tools
+      projection_version: v4
+      sha256: ceb7e2d2ceb5b27625877fdf6676f5ae6a3dad0df6e665570292d1ea420adf41
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: raw
+      logical_path: test-report.md
+      project_id: tools
+      projection_version: v4
+      sha256: 982d822a41c3495a5489350aafc80b832d4717821368f85b51343845387ddf26
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: raw
+      logical_path: validation/runs/08f2408e-919b-4cb2-8989-276d8d4b1950/agent-verification-report.md
+      project_id: tools
+      projection_version: v4
+      sha256: bc590833c04b56535316b50b3011681796e0bcc931293a694ccda4e7ef597626
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: projection
+      logical_path: validation/runs/08f2408e-919b-4cb2-8989-276d8d4b1950/inputs/agent-specs/approval-publish-before-handoff.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: cea81b3bf4b8f83350119a8bbaeb1df41f6684058227b4012f00dedc73ee7cbb
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: projection
+      logical_path: validation/runs/08f2408e-919b-4cb2-8989-276d8d4b1950/inputs/config.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 6533bfe04c6d3b0896098955bddef3505350644ee9b1a4b7c4143f5dabd26f63
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: raw
+      logical_path: validation/runs/08f2408e-919b-4cb2-8989-276d8d4b1950/inputs/test-plan.md
+      project_id: tools
+      projection_version: v4
+      sha256: 356cea8c063ef0ca034cac781f0139bf544315f9d8bbe2cd2391d1769e47c8f4
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: projection
+      logical_path: validation/runs/08f2408e-919b-4cb2-8989-276d8d4b1950/tc-evidence.json
+      project_id: tools
+      projection_version: v4
+      sha256: b989b1b64dbfd6a0e081568b00764718184742c8c0dc2d596e2f9a6f48aef5f7
+    selected_evidence:
+    - validation/runs/08f2408e-919b-4cb2-8989-276d8d4b1950/agent-verification-report.md
+    - validation/runs/08f2408e-919b-4cb2-8989-276d8d4b1950/inputs/agent-specs/approval-publish-before-handoff.yaml
+    - validation/runs/08f2408e-919b-4cb2-8989-276d8d4b1950/inputs/config.yaml
+    - validation/runs/08f2408e-919b-4cb2-8989-276d8d4b1950/inputs/test-plan.md
+    - validation/runs/08f2408e-919b-4cb2-8989-276d8d4b1950/tc-evidence.json
+    slices_completed:
+      '1':
+        new_tests: 6
+        status: done
+        tc_coverage: 7/7
+        verified_at: '2026-12-03T01:00:16.891653'
+    status: completed
+  deliver:
+    status: in_progress
+  spec:
+    confirmed_actor: ai
+    confirmed_at: '2026-12-03T01:28:15'
+    confirmed_by: dialog
+    confirmed_evidence: 确认 Gate 2 重签
+    input_fingerprint: abc120a5d5e18367976736965d86a1be6e49e9b5afbb6914c838ed2709176e4f
+    input_manifest:
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: raw
+      logical_path: canonical/.canon-index.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 4aa4034fa43fb836e3f349739957f9c310ef6764aad1475b2dfa91ed63ea0827
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: projection
+      logical_path: canonical/proposals/2026-12-02-approval-publish-before-handoff.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: ce5789730c4562c6cb7db6576bee54673400df764c9bbc2f955d15897e1820cb
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/agent/approval-publish-before-handoff.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 6a7dcb644a29647f7ab8ed5e9a731d4ec5e5d285c801ebf7e369d35662be7db7
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/code/crctl-approval-grant-consumption.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: cac91ae47827781b62847597dbb44df4cce00e29cccd39e5f07c87d8ef3c8f21
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: raw
+      logical_path: design.md
+      project_id: tools
+      projection_version: v4
+      sha256: a85210a28b620f910510a26db313dbaadcf369b9bc1aabbaace430787a9cd9a4
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: projection
+      logical_path: proposal.md
+      project_id: tools
+      projection_version: v4
+      sha256: c95bd5b843b71dfc458ba40d5d4de02a91cb8b6c64cd1643f04179a3a85f9af2
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: raw
+      logical_path: specs/crctl-approval-grant-consumption/spec.md
+      project_id: tools
+      projection_version: v4
+      sha256: 596d312acf29927925e53ea163b8f0d62bc584febb55f91f923038b3876677db
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      inputs:
+      - path: skills/shared/crctl/scripts/crctl.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/lib/workspace-transactions.mjs
+        root: project
+      - path: skills/shared/controlled-shell/rules.json
+        root: project
+      - path: skills/shared/crctl/scripts/test/crctl.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/contract-scan.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/gate-registry.json
+        root: project
+      - path: skills/shared/crctl/scripts/test/suite-gate.mjs
+        root: project
+      - path: README.md
+        root: project
+      - path: ARCHITECTURE.md
+        root: project
+      - path: skills/sync/push-progress/SKILL.md
+        root: project
+      - path: skills/requirement/approve-requirement/SKILL.md
+        root: project
+      - path: skills/develop/approve-tech-design/SKILL.md
+        root: project
+      - path: skills/develop/approve-dev-start/SKILL.md
+        root: project
+      - path: skills/develop/approve-code/SKILL.md
+        root: project
+      - path: agents/dev-agent.md
+        root: project
+      - path: agents/cr-coordinator-agent.md
+        root: project
+      - path: agents/delivery-agent.md
+        root: project
+      - path: config.d/quality.yaml
+        root: data
+      kind: raw
+      logical_path: test-plan.md
+      project_id: tools
+      projection_version: v4
+      sha256: ceb7e2d2ceb5b27625877fdf6676f5ae6a3dad0df6e665570292d1ea420adf41
+    status: completed
+  understand:
+    confirmed_actor: ai
+    confirmed_at: '2026-12-02T23:38:26'
+    confirmed_by: dialog
+    confirmed_evidence: '用户：确认change : 2026-12-02-approval-publish-before-handoff
+      的Gate 1，继续长程模式推进本change'
+    input_fingerprint: e4a811b8c1c23000bf3bea59cd41d5497b6d91c02e6d1813d697ac31feebe2f9
+    input_manifest:
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: projection
+      logical_path: canonical/proposals/2026-12-02-approval-publish-before-handoff.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: ce5789730c4562c6cb7db6576bee54673400df764c9bbc2f955d15897e1820cb
+    - change_id: 2026-12-02-approval-publish-before-handoff
+      child_id: null
+      kind: projection
+      logical_path: proposal.md
+      project_id: tools
+      projection_version: v4
+      sha256: c95bd5b843b71dfc458ba40d5d4de02a91cb8b6c64cd1643f04179a3a85f9af2
+    status: completed
+score_confidence: preliminary
+status: archived
+task_type: code
+traceability:
+  spec_scenarios: 0
+  tc_cases: 0
+  test_functions: 0
+version: '3.0'

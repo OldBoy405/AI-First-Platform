@@ -1,0 +1,81 @@
+meta:
+  task_id: approval-publish-before-handoff
+  change_id: 2026-12-02-approval-publish-before-handoff
+  created: '2026-12-03'
+  task_type: code
+  system: crctl grant 审批收尾（tools 侧）
+  preconditions:
+  - 从 tools 业务根运行；Node 版本与仓库 CI 一致。
+  - 过滤用例各对应一个以 ASCII TC 令牌开头的顶层测试（TCAP001..TCAP006），分别位于 crctl.test.mjs 与 contract-scan.test.mjs。
+steps:
+- id: CP-AP-001
+  description: 图布局 grant 审批成功时，远端 requirement/{CR-ID} 精确等于本地审批提交，status 事件 commit_sha 等于该提交，只有一个审批提交。
+  action: node --test --test-reporter=tap --test-name-pattern=TCAP001 skills/shared/crctl/scripts/test/crctl.test.mjs
+  assertions:
+  - type: exit_code
+    expected: 0
+  - type: stdout_contains
+    expected: ok 1 - TCAP001
+  - type: stdout_contains
+    expected: '# pass 1'
+- id: CP-AP-002
+  description: origin 不可达时命令非零退出、无 status 事件、grant 字节与本地审批提交保持，错误带原 grant 命令的 recovery。
+  action: node --test --test-reporter=tap --test-name-pattern=TCAP002 skills/shared/crctl/scripts/test/crctl.test.mjs
+  assertions:
+  - type: exit_code
+    expected: 0
+  - type: stdout_contains
+    expected: ok 1 - TCAP002
+  - type: stdout_contains
+    expected: '# pass 1'
+- id: CP-AP-003
+  description: 执行 recovery 后 changed=false、提交数与 approval.yml 不变、远端等于原 HEAD、补发一条事件；再次重放无 push、无提交、无事件。
+  action: node --test --test-reporter=tap --test-name-pattern=TCAP003 skills/shared/crctl/scripts/test/crctl.test.mjs
+  assertions:
+  - type: exit_code
+    expected: 0
+  - type: stdout_contains
+    expected: ok 1 - TCAP003
+  - type: stdout_contains
+    expected: '# pass 1'
+- id: CP-AP-004
+  description: 远端领先或分叉时重放以既有远端冲突码失败，无提交、无事件，远端提交未被覆盖。
+  action: node --test --test-reporter=tap --test-name-pattern=TCAP004 skills/shared/crctl/scripts/test/crctl.test.mjs
+  assertions:
+  - type: exit_code
+    expected: 0
+  - type: stdout_contains
+    expected: ok 1 - TCAP004
+  - type: stdout_contains
+    expected: '# pass 1'
+- id: CP-AP-005
+  description: 单仓布局 grant 审批无 origin 仍成功；图布局的 TTY 审批与 grant 驳回不改变远端 CR 分支。
+  action: node --test --test-reporter=tap --test-name-pattern=TCAP005 skills/shared/crctl/scripts/test/crctl.test.mjs
+  assertions:
+  - type: exit_code
+    expected: 0
+  - type: stdout_contains
+    expected: ok 1 - TCAP005
+  - type: stdout_contains
+    expected: '# pass 1'
+- id: CP-AP-006
+  description: 文字合同：无审批搭车表述，approve Skill 的重放与错误表反映补发布，merge 与评审 checkpoint 的恢复文字保留。
+  action: node --test --test-reporter=tap --test-name-pattern=TCAP006 skills/shared/crctl/scripts/test/contract-scan.test.mjs
+  assertions:
+  - type: exit_code
+    expected: 0
+  - type: stdout_contains
+    expected: ok 1 - TCAP006
+  - type: stdout_contains
+    expected: '# pass 1'
+- id: CP-AP-007
+  description: Tools 全量 suite-gate，verdict=pass。
+  action: node skills/shared/crctl/scripts/test/suite-gate.mjs --run
+  assertions:
+  - type: exit_code
+    expected: 0
+  - type: stdout_contains
+    expected: 'suite-gate: verdict=pass'
+rollback:
+  steps:
+  - 使用测试夹具的既有清理。

@@ -7,8 +7,10 @@ proposals:
   2026-11-15-crctl-report-status-integrity: proposals/2026-11-15-crctl-report-status-integrity.yaml
   2026-11-18-defensive-trim-tools: proposals/2026-11-18-defensive-trim-tools.yaml
   2026-11-18-merge-facts-timeout: proposals/2026-11-18-merge-facts-timeout.yaml
+  2026-12-02-approval-publish-before-handoff: proposals/2026-12-02-approval-publish-before-handoff.yaml
 specs:
   agent:
+    approval-publish-before-handoff: specs/agent/approval-publish-before-handoff.yaml
     controlled-shell-git-show-shapes: specs/agent/controlled-shell-git-show-shapes.yaml
     crctl-execution-trust-root: specs/agent/crctl-execution-trust-root.yaml
     crctl-report: specs/agent/crctl-report.yaml
@@ -24,6 +26,7 @@ specs:
     writeback-source-consistency: specs/agent/writeback-source-consistency.yaml
   code:
     controlled-shell-git-show-shapes: specs/code/controlled-shell-git-show-shapes.yaml
+    crctl-approval-grant-consumption: specs/code/crctl-approval-grant-consumption.yaml
     crctl-execution-trust-root: specs/code/crctl-execution-trust-root.yaml
     crctl-report: specs/code/crctl-report.yaml
     crctl-report-status-integrity: specs/code/crctl-report-status-integrity.yaml
