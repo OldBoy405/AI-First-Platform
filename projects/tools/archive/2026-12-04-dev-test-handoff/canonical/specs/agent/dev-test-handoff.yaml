@@ -1,0 +1,52 @@
+meta:
+  task_id: dev-test-handoff
+  change_id: 2026-12-04-dev-test-handoff
+  created: '2026-12-04'
+  task_type: code
+  system: Tools 开发阶段测试交接约定与轻量短链回归
+  preconditions:
+    - 从 tools 业务根运行；Node 版本与仓库既有测试一致。
+    - 短链测试使用现有 `merge-fixture.mjs` 临时 bare remote 与 worktree，不访问网络，不修改 `xroll-1204` 现场。
+
+steps:
+  - id: CP-DTH-001
+    description: 静态提示词、Agent 合同、矩阵、调用方白名单、Pipeline 结构与 registry digest 校验全通过。
+    action: node skills/shared/crctl/scripts/lint-prompts.mjs && node skills/shared/crctl/scripts/check-agents-contract.mjs && node skills/shared/crctl/scripts/check-skill-matrix.mjs && node --test --test-reporter=tap pipeline-templates/emit-registry.test.mjs skills/shared/crctl/scripts/test/caller-contract.test.mjs skills/shared/crctl/scripts/test/contract-scan.test.mjs skills/shared/crctl/scripts/test/pipeline-structure.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: '# fail 0'
+  - id: CP-DTH-002
+    description: 隔离 Git 夹具验证 PASS 短链：task done → checkpoint → crctl test → checkpoint → review-start=continue。
+    action: node --test --test-reporter=tap --test-name-pattern=TCDTH001 skills/shared/crctl/scripts/test/test-cr.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: ok 1 - TCDTH001
+      - type: stdout_contains
+        expected: '# pass 1'
+  - id: CP-DTH-003
+    description: 隔离 Git 夹具验证 BLOCK 回修短链：task done → checkpoint → crctl test(block) → checkpoint → healthy & next=implement-code。
+    action: node --test --test-reporter=tap --test-name-pattern=TCDTH002 skills/shared/crctl/scripts/test/test-cr.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: ok 1 - TCDTH002
+      - type: stdout_contains
+        expected: '# pass 1'
+  - id: CP-DTH-004
+    description: test-cr.test.mjs 既有全部结构化测试与 outbox 用例保持通过。
+    action: node --test --test-reporter=tap skills/shared/crctl/scripts/test/test-cr.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: '# fail 0'
+
+rollback:
+  steps:
+    - 临时 bare remote 与 worktree 由测试在 finally 中清理。
+    - 本变更是文档约定与测试补充，回退只需还原修改的 Skill、Agent 与测试文件。

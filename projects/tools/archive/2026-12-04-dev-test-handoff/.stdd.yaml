@@ -1,0 +1,303 @@
+change_id: 2026-12-04-dev-test-handoff
+complexity_score: 3
+current_phase: build
+last_modified: '2026-12-05T00:09:21.935548'
+long_range:
+  enabled: true
+  mode: full_auto
+  pre_auth_completed: true
+  pre_auth_evidence: 确认 Gate 2 并授权长程推进
+  pre_auth_timestamp: '2026-12-05T00:09:21.674021'
+mode: lightweight
+phases:
+  build:
+    confirmed_actor: ai
+    confirmed_at: '2026-12-05T00:27:03'
+    confirmed_by: dialog
+    confirmed_evidence: 批准 Gate 3，交付
+    input_fingerprint: bdecc9a6006e406d81058bb19a9db28a0bc4271087cfacf314be71b0a9ea5477
+    input_manifest:
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: projection
+      logical_path: .stdd.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: f3d2a553eb1f289ea20accefa62ddf1ecd651fdd6225ae9a9fdbc17f5257dfb6
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: canonical/.canon-index.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 4aa4034fa43fb836e3f349739957f9c310ef6764aad1475b2dfa91ed63ea0827
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: projection
+      logical_path: canonical/proposals/2026-12-04-dev-test-handoff.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 498743f4922e0fb4b9af5e7759a14bb704ca95726da0287d5a4c71049d2e288f
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/agent/dev-test-handoff.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: b3bbedb3266bd143cfbe255edb6f917693934218fe663809dee11e2d530e5ece
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/code/dev-test-handoff.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: dacdcdeeb412a0ba8b742b602be34ff2f0379de6823ab16773fba2389b021ff4
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/code/workflow-routing.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 6b14051c9ee8d8e1d42bb27cf5062ef0be7d6dfd293e8852e9f11031b6b233a0
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: design-adjustments.md
+      project_id: tools
+      projection_version: v4
+      sha256: 203f1023d0a71bfe3d47e6e34b766d2b3b7300cdca23ecb12091066ee9cc5183
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: design.md
+      project_id: tools
+      projection_version: v4
+      sha256: df637f5e553275d8face96d108d43c8f899ed7893b3e7f295576c677181f41a9
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: projection
+      logical_path: proposal.md
+      project_id: tools
+      projection_version: v4
+      sha256: ebc192410b40bee5d3e5f000f15f9534a5a2b3eefac585359be99e3ccfc6ae47
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: specs/dev-test-handoff/spec.md
+      project_id: tools
+      projection_version: v4
+      sha256: fd2dd322004900b8fbcd57b608e89c8a1f08370922a88653dc5ebacff20f364f
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: specs/workflow-routing/spec.md
+      project_id: tools
+      projection_version: v4
+      sha256: b56e83737bf5e00de755623fdb39bc55779c2fe19d55ede4dd81d148f1646fc9
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      inputs:
+      - path: skills/develop/write-dev-tasks/SKILL.md
+        root: project
+      - path: skills/develop/implement-code/SKILL.md
+        root: project
+      - path: skills/develop/write-test-report/SKILL.md
+        root: project
+      - path: agents/dev-agent.md
+        root: project
+      - path: skills/shared/crctl/scripts/test/test-cr.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/gate-registry.json
+        root: project
+      - path: skills/shared/crctl/scripts/test/caller-contract.test.mjs
+        root: project
+      kind: raw
+      logical_path: test-plan.md
+      project_id: tools
+      projection_version: v4
+      sha256: fc9d7617a26bd7ca326585293179bbb53791511b8292cc9a347e42a95965f4e5
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: test-report.md
+      project_id: tools
+      projection_version: v4
+      sha256: a8298c103e3a79a0618151b97f8783a6185bd47b748932927b31bf4f732828a2
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: validation/runs/dth-evidence-1/agent-verification-report.md
+      project_id: tools
+      projection_version: v4
+      sha256: c61546b43755c3b5ec56f259ac68c2c536d669517d7cc6423779dffabdf9606c
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: projection
+      logical_path: validation/runs/dth-evidence-1/inputs/agent-specs/dev-test-handoff.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 5d68fb75a8a4e8da3a41665a4d4920fba7549c61685c7550547114c00d855d73
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: projection
+      logical_path: validation/runs/dth-evidence-1/inputs/config.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 6533bfe04c6d3b0896098955bddef3505350644ee9b1a4b7c4143f5dabd26f63
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: validation/runs/dth-evidence-1/inputs/test-plan.md
+      project_id: tools
+      projection_version: v4
+      sha256: d7608c0cd08e371947b37ea2e8e74dc9054811ddee79c72ff85bf3d961a3e5fd
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: projection
+      logical_path: validation/runs/dth-evidence-1/tc-evidence.json
+      project_id: tools
+      projection_version: v4
+      sha256: 3f28d6dcc070f3c0efd2781e985ca528023af3177496f26e13fff48208979c95
+    selected_evidence:
+    - validation/runs/dth-evidence-1/agent-verification-report.md
+    - validation/runs/dth-evidence-1/inputs/agent-specs/dev-test-handoff.yaml
+    - validation/runs/dth-evidence-1/inputs/config.yaml
+    - validation/runs/dth-evidence-1/inputs/test-plan.md
+    - validation/runs/dth-evidence-1/tc-evidence.json
+    slices_completed:
+      S1:
+        new_tests: 0
+        status: done
+        tc_coverage: 1/1
+        verified_at: '2026-12-05T00:17:25.802873'
+      S2:
+        new_tests: 2
+        status: done
+        tc_coverage: 3/3
+        verified_at: '2026-12-05T00:17:26.070436'
+    status: completed
+  deliver:
+    status: pending
+  spec:
+    confirmed_actor: ai
+    confirmed_at: '2026-12-05T00:09:08'
+    confirmed_by: dialog
+    confirmed_evidence: 确认 Gate 2 并授权长程推进
+    input_fingerprint: 237d126a785ca8561951051f449f12e28fddd2299251226709cb6394c0c9d168
+    input_manifest:
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: canonical/.canon-index.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 4aa4034fa43fb836e3f349739957f9c310ef6764aad1475b2dfa91ed63ea0827
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: projection
+      logical_path: canonical/proposals/2026-12-04-dev-test-handoff.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 498743f4922e0fb4b9af5e7759a14bb704ca95726da0287d5a4c71049d2e288f
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/agent/dev-test-handoff.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: b3bbedb3266bd143cfbe255edb6f917693934218fe663809dee11e2d530e5ece
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/code/dev-test-handoff.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: dacdcdeeb412a0ba8b742b602be34ff2f0379de6823ab16773fba2389b021ff4
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/code/workflow-routing.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 6b14051c9ee8d8e1d42bb27cf5062ef0be7d6dfd293e8852e9f11031b6b233a0
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: design.md
+      project_id: tools
+      projection_version: v4
+      sha256: df637f5e553275d8face96d108d43c8f899ed7893b3e7f295576c677181f41a9
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: projection
+      logical_path: proposal.md
+      project_id: tools
+      projection_version: v4
+      sha256: ebc192410b40bee5d3e5f000f15f9534a5a2b3eefac585359be99e3ccfc6ae47
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: specs/dev-test-handoff/spec.md
+      project_id: tools
+      projection_version: v4
+      sha256: fd2dd322004900b8fbcd57b608e89c8a1f08370922a88653dc5ebacff20f364f
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: raw
+      logical_path: specs/workflow-routing/spec.md
+      project_id: tools
+      projection_version: v4
+      sha256: b56e83737bf5e00de755623fdb39bc55779c2fe19d55ede4dd81d148f1646fc9
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      inputs:
+      - path: skills/develop/write-dev-tasks/SKILL.md
+        root: project
+      - path: skills/develop/implement-code/SKILL.md
+        root: project
+      - path: skills/develop/write-test-report/SKILL.md
+        root: project
+      - path: agents/dev-agent.md
+        root: project
+      - path: skills/shared/crctl/scripts/test/test-cr.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/gate-registry.json
+        root: project
+      - path: skills/shared/crctl/scripts/test/caller-contract.test.mjs
+        root: project
+      kind: raw
+      logical_path: test-plan.md
+      project_id: tools
+      projection_version: v4
+      sha256: fc9d7617a26bd7ca326585293179bbb53791511b8292cc9a347e42a95965f4e5
+    status: completed
+  understand:
+    confirmed_actor: ai
+    confirmed_at: '2026-12-04T23:53:15'
+    confirmed_by: dialog
+    confirmed_evidence: 确认，选 lightweight。连续推进到实现与验证完成再汇总
+    input_fingerprint: bd869795200c8253c431c67f91802de9f1da986959016cb8bdb539d6d9aaf4a0
+    input_manifest:
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: projection
+      logical_path: canonical/proposals/2026-12-04-dev-test-handoff.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 498743f4922e0fb4b9af5e7759a14bb704ca95726da0287d5a4c71049d2e288f
+    - change_id: 2026-12-04-dev-test-handoff
+      child_id: null
+      kind: projection
+      logical_path: proposal.md
+      project_id: tools
+      projection_version: v4
+      sha256: ebc192410b40bee5d3e5f000f15f9534a5a2b3eefac585359be99e3ccfc6ae47
+    status: completed
+score_confidence: preliminary
+status: archived
+task_type: code
+traceability:
+  spec_scenarios: 0
+  tc_cases: 0
+  test_functions: 0
+version: '3.0'

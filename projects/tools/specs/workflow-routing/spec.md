@@ -15,6 +15,20 @@
 - **AND**：知识库 cwd 无绑定、但目标业务仓及其绑定明确时，先核实三根并从该业务仓执行，而不是停止或回退旧模式。
 - **AND**：两份入口中都没有与上述相反的无条件要求，例如无条件读取完整 CR 手册，或把 STDD 默认值套到已有 CR。
 
+## REQ-WFR-002 — 开发期测试 BLOCK 保存证据后回修
+
+> 2026-12-04 · `2026-12-04-dev-test-handoff`
+
+当 `write-test-report` 产出真实测试 `status=block` 并经既有 `crctl checkpoint` 保存测试证据与报告后，各仓工作树保持干净，且 `crctl next` 沿原有回修路径路由回 `implement-code`。
+
+#### Scenario: SC-WFR-002
+
+- **GIVEN** 基于既有隔离 Git 夹具的 `developing` 状态多仓 CR，实现节点已完成 `crctl task done` 与 `crctl checkpoint` 交付代码提交，且本次 `cr-test-plan/v1` 包含真实非零退出命令。
+- **WHEN** 报告节点执行 `crctl test`（产出 `status=block`）并随后执行 `crctl checkpoint`，再查询各仓工作树状态与 `crctl next`。
+- **THEN** `crctl test` 进程 SHALL 正常退出并写入 `status=block` 证据与 `test-status=block` Outbox 事件；报告节点 `crctl checkpoint` 后全部工作树 SHALL 为 `healthy`，且 `crctl next` SHALL 返回下一节点 `implement-code`。
+- **AND** BLOCK 回修路径不引入新的状态机转换或新路由字段，完全沿用既有 `developing` 态 `test-report.status=block` → `implement-code` 判定。
+
 ## 覆盖与评审边界
 
-1 个 Requirement、1 个 Scenario、1 个 TC（人工）。Scenario 的预期以 design D1 表为准；评审者作答时不看该表。
+- `REQ-WFR-001`：1 个 Scenario、1 个 TC（人工）。预期以原设计 D1 表为准；评审者作答时不看该表。
+- `REQ-WFR-002`：1 个 Scenario、1 个 TC（`TC-DTH-003`，隔离 Git 短链）。

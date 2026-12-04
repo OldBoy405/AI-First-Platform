@@ -1,0 +1,24 @@
+schema_version: 1
+project_id: tools
+change: 2026-12-04-dev-test-handoff
+parent_batch: null
+run_id: dth-evidence-1
+evidence_record: validation/runs/dth-evidence-1/tc-evidence.json
+business_commit: 466d3a0658d0892f6bd4f52101b5181d3a653f4f
+bound_at: '2026-12-05T00:31:32'
+project_inputs:
+- path: agents/dev-agent.md
+  sha256: cb9f59455de7d4e692735d953b01a962d82eb0ab006bab53afeb834f95a6183e
+- path: skills/develop/implement-code/SKILL.md
+  sha256: 6ec5b8ff5d70f71087b3bb766fa5cd6fed273bc87fe2affd032a89a6bcb7deeb
+- path: skills/develop/write-dev-tasks/SKILL.md
+  sha256: 98d8250a22ade405c8fcf96e9878bcfea8cf0b99bb8e503df4b8607c3334f877
+- path: skills/develop/write-test-report/SKILL.md
+  sha256: ddc04eac03b84a4e3eb15b5d2e36c749481985616e2c731553d8613ce9bcf1a2
+- path: skills/shared/crctl/scripts/test/caller-contract.test.mjs
+  sha256: f03203fbe87289f5819a35fd3c7c32bf1dab66503be13c00e780bd4f3f504079
+- path: skills/shared/crctl/scripts/test/gate-registry.json
+  sha256: a1173c3013471b8cf617e3ec9f51b1741207dd8a41845d7b6c0c4c7406195d92
+- path: skills/shared/crctl/scripts/test/test-cr.test.mjs
+  sha256: ed81a96ec7b444273a7d99ad4d54973306c770ef7be9ed945907304e734511a2
+project_inputs_sha256: 8c24010923f7b96fbe2c57153a57aa1af978c51a09ae4131462f001c70a194e8
