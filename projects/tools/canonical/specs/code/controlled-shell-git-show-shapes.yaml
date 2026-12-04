@@ -1,5 +1,5 @@
 # controlled-shell-git-show-shapes 的行为规格（Canonical YAML）。
-# Change: 2026-11-15-controlled-shell-snapshot-read-shapes
+# Baseline: 2026-11-15-controlled-shell-snapshot-read-shapes; updated by 2026-12-04-crctl-test-outbox-delivery.
 meta:
   capability: controlled-shell-git-show-shapes
   change_id: "2026-11-15-controlled-shell-snapshot-read-shapes"
@@ -8,22 +8,25 @@ meta:
 
 requirements:
   - id: REQ-CSS-001
-    description: >-
-      `controlled-shell/rules.json` 的 `git[sub=show]` 放行 5 种形状：原有 2 种（review-annotations/*.yml，
-      以及 _backlog.yml／_history.yml／CR-…/cr.md）与新增 3 种（`--name-only --format= <40hex>`、
-      `<40hex>:change-requests/CR-…/test-report.md`、`<40hex>:change-requests/CR-…/trace.tests[.yml|.yaml|.json]`）。
+    description: "skills/shared/controlled-shell/rules.json 的 git[sub=\"show\"].shapes 移除从未产出的 trace.tests* 放行规则，保留其余 4 种有效只读形状（review-annotations/*.yml、_backlog.yml/_history.yml/cr.md、--name-only --format= <40hex>、test-report.md）且 callers 与其余规则保持不变；同步更新 SKILL.md、CUSTOM.md 与 controlled-shell-rules.test.mjs。"
     scenarios:
-      - id: SC-001
+      - id: SC-CSS-001
         confidence: high
-        evidence: "proposal.yaml success_criteria[0]；multica crevents_test.go:946 的正例清单"
-        given: >-
-          真实 `rules.json` 的 `git[sub=show]` 形状，按 `crctl.mjs controlledGit` 的方式构造（`new RegExp`），
-          匹配对象为 `args.join(' ')`
-        when: "对放行表中每个参数组合做匹配"
-        then: "SHALL 每个都被放行"
+        evidence: "2026-12-04-crctl-test-outbox-delivery / TC-CSS-001"
+        given: "真实 skills/shared/controlled-shell/rules.json 的 git[sub=\"show\"] 规则，按 crctl.mjs 与 gitguard 相同语义（args.join(' ') 整体正则匹配）求值"
+        when: "对保留的 4 种有效只读形状放行表（含账本式 KEY）执行匹配，并检查 show 条目结构与跨文件规则断言"
+        then: "放行表中所有有效样本（--name-only --format= <40hex>、test-report.md、review-annotations/*.yml、_backlog.yml/_history.yml/cr.md）SHALL 全部放行，且 git[sub=\"show\"].shapes 长度等于 4、callers 保持 [\"*\"]"
         and:
-          - "放行表含：`--name-only --format= <40hex>`；`<40hex>:change-requests/CR-2026-002/test-report.md`；`…/trace.tests`、`.yml`、`.yaml`、`.json` 四种后缀；账本式 KEY（`CR-FS-2026-003`、`CR-AFP-2026-1000`）"
-          - "原有 2 种形状各至少 1 个正例（`review-annotations/requirement.yml`、`_backlog.yml`、`_history.yml`、`CR-2026-002/cr.md`）"
+          - "rules.json 中除 git[sub=\"show\"].shapes 外的其余子命令、forbiddenFlags 与 protectedPaths SHALL 保持不变"
+          - "cr-id-format.test.mjs 与 pipeline-structure.test.mjs 中依赖 rules.json 的既有断言 SHALL 全部通过"
+      - id: SC-CSS-002
+        confidence: high
+        evidence: "2026-12-04-crctl-test-outbox-delivery / TC-CSS-002"
+        given: "同 SC-CSS-001 的真实 rules.json，以及更新后的 skills/shared/controlled-shell/SKILL.md 与 CUSTOM.md"
+        when: "对包含全部 trace.tests* 变体（trace.tests、trace.tests.yml、trace.tests.yaml、trace.tests.json 及账本式 KEY 变体）与既有 11 种近似形状的拒绝表执行匹配，并核对文档说明"
+        then: "拒绝表中的所有样本（含全部 trace.tests* 变体）SHALL 全部被拒绝"
+        and:
+          - "skills/shared/controlled-shell/SKILL.md 的 show 表格行与 CUSTOM.md 的 CUSTOM-TODO-017 SHALL 同步声明为 4 种形状且不再将 trace.tests* 列为放行规则"
 
   - id: REQ-CSS-002
     description: >-
@@ -32,7 +35,7 @@ requirements:
       - id: SC-002
         confidence: high
         evidence: "proposal.yaml success_criteria[1]；multica crevents_test.go 的 11 种拒绝形状"
-        given: "同 SC-001 的匹配方式与真实 `rules.json`"
+        given: "同 SC-CSS-001 的匹配方式与真实 `rules.json`"
         when: "对拒绝表中每个参数组合做匹配"
         then: "SHALL 每个都不被任何 show 形状放行"
         and:
@@ -50,23 +53,15 @@ requirements:
         when: "对两个版本做逐字段比较（把 `git[sub=show].shapes` 排除在外）"
         then: "SHALL 其余全部相同"
         and:
-          - "`git[sub=show].shapes` 相对改前只增不减，原两条形状逐字保留"
+          - "`git[sub=show].shapes` 相对改前只移除 trace.tests* 放行项，其他四条逐字保留"
 
-  - id: REQ-CSS-004
-    description: >-
-      在 multica 仓用本仓已提交的 `rules.json` 运行其 6 个依赖该规则的测试，全部通过。
-    scenarios:
-      - id: SC-004
-        confidence: medium
-        evidence: "proposal.yaml success_criteria[3]；2026-11-15 临时副本实测"
-        given: "multica 工作区，`MULTICA_CONTROLLED_SHELL_RULES` 指向本仓已提交的 `rules.json`"
-        when: "运行 `go test ./internal/daemon -run '^(TestM26B2TestFactsPayload|TestM26B2TestFactsPreserveFailures|TestM26B4CollectorKeepsBothReviewStages|TestM26B4ScanEmitsIndependentTestEvent|TestM26B4ScanTestOnlyAndReviewOnly|TestProposedSnapshotReadShapes)$'`"
-        then: "SHALL 6 个测试全部通过，且 multica HEAD sha 与命令输出记入 test-report"
+  # REQ-CSS-004 / SC-004 是 2026-11-15 归档的历史验收，不再适用于本基线。
+  # Multica 416a3d9b9 移除了旧提交扫描与旧断言；本次未重跑双仓联验。
 
   - id: REQ-CSS-005
     description: >-
-      文档与规则一致：`controlled-shell/SKILL.md` 的 `show` 说明列出 5 种形状；CUSTOM-TODO-017 的描述与 rules.json 相符，
-      并说明 `callers` 当前仅声明、不强制。
+      文档与规则一致：`controlled-shell/SKILL.md` 的 `show` 说明列出 4 种形状；CUSTOM-TODO-017 的描述与 rules.json 相符，
+      并说明 Multica gitguard 强制检查 `callers`，此条目保持 `["*"]`。
     scenarios:
       - id: SC-005
         confidence: high

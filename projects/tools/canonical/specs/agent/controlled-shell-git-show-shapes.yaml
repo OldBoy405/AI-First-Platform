@@ -14,7 +14,7 @@ meta:
 steps:
   - id: CP-CSS-001
     description: >-
-      REQ-CSS-001 / SC-001 / TC-CSS-001；confidence=high。
+      REQ-CSS-001 / SC-CSS-001 / TC-CSS-001；confidence=high。
       GIVEN 真实 rules.json 的 show 形状；WHEN 只运行标题含 TCCSS001 的用例；
       THEN SHALL 通过（该用例对放行表每个参数组合断言被放行，计数 1 个用例、0 失败）。
     action: >-
@@ -31,7 +31,7 @@ steps:
     description: >-
       REQ-CSS-002 / SC-002 / TC-CSS-002；confidence=high。
       GIVEN 真实 rules.json 的 show 形状；WHEN 只运行标题含 TCCSS002 的用例；
-      THEN SHALL 通过（该用例对拒绝表 11 种近似形状断言均不被放行，计数 1 个用例、0 失败）。
+      THEN SHALL 通过（该用例断言既有 11 种近似形状与 trace.tests* 样本均不被放行，计数 1 个用例、0 失败）。
     action: >-
       node --test --test-name-pattern "TCCSS002" skills/shared/crctl/scripts/test/controlled-shell-rules.test.mjs 2>&1 | ..\stdd\.venv\Scripts\python.exe -B -X utf8 -c "import sys,re;t=sys.stdin.read();p=int(re.search('pass ([0-9]+)',t).group(1));f=int(re.search('fail ([0-9]+)',t).group(1));print('pass',p,'fail',f);assert f==0 and p==1;print('CP-CSS-002 PASS')"
     assertions:
@@ -45,4 +45,4 @@ steps:
 rollback:
   steps:
     - "检查失败时只报告，不自动修改文件、账本或状态。"
-    - "需要撤销形状修改时，先取得授权，再依据实际差异定点逆向 rules.json 的 show.shapes 三行；禁止 reset／checkout／stash。"
+    - "需要撤销形状修改时，先取得授权，再依据实际差异定点恢复 rules.json 的 show.shapes；禁止 reset／checkout／stash。"

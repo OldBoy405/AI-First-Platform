@@ -1,0 +1,335 @@
+change_id: 2026-12-04-crctl-test-outbox-delivery
+complexity_score: 7
+current_phase: deliver
+last_modified: '2026-12-04T20:38:23.799485'
+long_range:
+  enabled: true
+  mode: full_auto
+  pre_auth_completed: true
+  pre_auth_evidence: 确认全部
+  pre_auth_timestamp: '2026-12-04T19:13:20.887136'
+mode: thorough
+phases:
+  build:
+    confirmed_actor: ai
+    confirmed_at: '2026-12-04T20:38:22'
+    confirmed_by: dialog
+    confirmed_evidence: 接受上述全量门禁缺口，并按新指纹确认 Gate 3、继续交付
+    input_fingerprint: 9c31f30d6aef488ac55c11cfbcdadfe04000ef9c3bf14e8413615a2ce0072d45
+    input_manifest:
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: projection
+      logical_path: .stdd.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: fe9881b572fca3c50be38a0b5f7b1dde173a13e1e432965611eb717cf8e72226
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: canonical/.canon-index.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 4aa4034fa43fb836e3f349739957f9c310ef6764aad1475b2dfa91ed63ea0827
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: projection
+      logical_path: canonical/proposals/2026-12-04-crctl-test-outbox-delivery.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: b1bc74117a0beb93ab2a4597e11aaacade9783dfb4b162937c3dd804b81394ac
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/agent/crctl-test-outbox-delivery.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: ed0bbfba8b0294b839af1c1f6c7060a12becb7f7020028d09b8917ca73a8220b
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/code/controlled-shell-git-show-shapes.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 9ec5b51bf44e43471fd59dd299724c2e800fa91ad5c6e0917e303d3076e8b378
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/code/crctl-test-outbox.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: aa86b688f486fcc46a0570691b4c2a5345a6fef68bc53bc340a78ef8a6c5d3ed
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: design-adjustments.md
+      project_id: tools
+      projection_version: v4
+      sha256: 9e6f6e63cf2905d58ae4e2e8548e3d41b31912a84ef8110cf6aae75e01400ab2
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: design.md
+      project_id: tools
+      projection_version: v4
+      sha256: 163804590bac96fcd9cb7a1d911ce3eb19dcd46c099e499c335cfdc2f847ff75
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: projection
+      logical_path: proposal.md
+      project_id: tools
+      projection_version: v4
+      sha256: e18bef67d8289158bbb19d7b17ede2ca1771a681a0d95c1b9c1d4507c871b663
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: specs/controlled-shell-git-show-shapes/spec.md
+      project_id: tools
+      projection_version: v4
+      sha256: af2bafcc455a3a124cd757183a57f0f2f6bdf471a431b9f2e55384cff6de1fb5
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: specs/crctl-test-outbox/spec.md
+      project_id: tools
+      projection_version: v4
+      sha256: 77440040a44d672227620d55cb18aec1491cb49624abf838f5179aeec6af15b1
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      inputs:
+      - path: skills/shared/crctl/scripts/crctl.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/lib/workspace-transactions.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/lib/outbox-contract.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/lib/durable-tx.mjs
+        root: project
+      - path: skills/shared/controlled-shell/rules.json
+        root: project
+      - path: skills/shared/controlled-shell/SKILL.md
+        root: project
+      - path: CUSTOM.md
+        root: project
+      - path: skills/shared/crctl/scripts/test/test-cr.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/test-cr-read-memory.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/controlled-shell-rules.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/cr-id-format.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/pipeline-structure.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/merge-fixture.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/grant-fixture.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/assertion-sources.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/gate-registry.json
+        root: project
+      - path: skills/shared/crctl/scripts/test/suite-gate.mjs
+        root: project
+      kind: raw
+      logical_path: test-plan.md
+      project_id: tools
+      projection_version: v4
+      sha256: d1739ebb593c864717593e4baa6940a079525f7612f35dc3fb6335f28a3edc15
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: test-report.md
+      project_id: tools
+      projection_version: v4
+      sha256: 2dfd39b0442a7c86152f65cf07c20dce9b2cac1e6b3305cb4af6edfa5e8e8342
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: validation/runs/8786e7ee-f205-481b-9646-6e9921191d76/agent-verification-report.md
+      project_id: tools
+      projection_version: v4
+      sha256: b636f6740d20b6a56fce84c887b22cbafab189359a7215c6b3fdda1f3c31d235
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: projection
+      logical_path: validation/runs/8786e7ee-f205-481b-9646-6e9921191d76/inputs/agent-specs/crctl-test-outbox-delivery.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: e8ed034a1ca3d50c5870d5911df3c84fabdb8012bfb10f40f4f82fa6bccb9fcf
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: projection
+      logical_path: validation/runs/8786e7ee-f205-481b-9646-6e9921191d76/inputs/config.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 6533bfe04c6d3b0896098955bddef3505350644ee9b1a4b7c4143f5dabd26f63
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: validation/runs/8786e7ee-f205-481b-9646-6e9921191d76/inputs/test-plan.md
+      project_id: tools
+      projection_version: v4
+      sha256: 8449eb37d3f702dd579579634ce8207dba16932e02cb327d6c42aca5726c5159
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: projection
+      logical_path: validation/runs/8786e7ee-f205-481b-9646-6e9921191d76/tc-evidence.json
+      project_id: tools
+      projection_version: v4
+      sha256: d15c50ed0edf058fec47c2848a91cc251a38ba6e477a09f7201ac0cfdbe57664
+    selected_evidence:
+    - validation/runs/8786e7ee-f205-481b-9646-6e9921191d76/agent-verification-report.md
+    - validation/runs/8786e7ee-f205-481b-9646-6e9921191d76/inputs/agent-specs/crctl-test-outbox-delivery.yaml
+    - validation/runs/8786e7ee-f205-481b-9646-6e9921191d76/inputs/config.yaml
+    - validation/runs/8786e7ee-f205-481b-9646-6e9921191d76/inputs/test-plan.md
+    - validation/runs/8786e7ee-f205-481b-9646-6e9921191d76/tc-evidence.json
+    slices_completed:
+      S1:
+        new_tests: 5
+        status: done
+        tc_coverage: 6/6
+        verified_at: '2026-12-04T19:16:18.857164'
+      S2:
+        new_tests: 0
+        status: done
+        tc_coverage: 2/2
+        verified_at: '2026-12-04T19:17:02.803060'
+    status: completed
+  deliver:
+    status: in_progress
+  spec:
+    confirmed_actor: ai
+    confirmed_at: '2026-12-04T19:09:27'
+    confirmed_by: dialog
+    confirmed_evidence: 确认 Gate 2
+    input_fingerprint: 0c39ef7db655ace23636c22c9d7f735b3376b03768a0cc343ff53146cfd6f18e
+    input_manifest:
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: canonical/.canon-index.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 4aa4034fa43fb836e3f349739957f9c310ef6764aad1475b2dfa91ed63ea0827
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: projection
+      logical_path: canonical/proposals/2026-12-04-crctl-test-outbox-delivery.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: b1bc74117a0beb93ab2a4597e11aaacade9783dfb4b162937c3dd804b81394ac
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/agent/crctl-test-outbox-delivery.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: ed0bbfba8b0294b839af1c1f6c7060a12becb7f7020028d09b8917ca73a8220b
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/code/controlled-shell-git-show-shapes.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 9ec5b51bf44e43471fd59dd299724c2e800fa91ad5c6e0917e303d3076e8b378
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/code/crctl-test-outbox.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: aa86b688f486fcc46a0570691b4c2a5345a6fef68bc53bc340a78ef8a6c5d3ed
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: design.md
+      project_id: tools
+      projection_version: v4
+      sha256: 163804590bac96fcd9cb7a1d911ce3eb19dcd46c099e499c335cfdc2f847ff75
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: projection
+      logical_path: proposal.md
+      project_id: tools
+      projection_version: v4
+      sha256: e18bef67d8289158bbb19d7b17ede2ca1771a681a0d95c1b9c1d4507c871b663
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: specs/controlled-shell-git-show-shapes/spec.md
+      project_id: tools
+      projection_version: v4
+      sha256: af2bafcc455a3a124cd757183a57f0f2f6bdf471a431b9f2e55384cff6de1fb5
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: raw
+      logical_path: specs/crctl-test-outbox/spec.md
+      project_id: tools
+      projection_version: v4
+      sha256: 77440040a44d672227620d55cb18aec1491cb49624abf838f5179aeec6af15b1
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      inputs:
+      - path: skills/shared/crctl/scripts/crctl.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/lib/workspace-transactions.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/lib/outbox-contract.mjs
+        root: project
+      - path: skills/shared/controlled-shell/rules.json
+        root: project
+      - path: skills/shared/controlled-shell/SKILL.md
+        root: project
+      - path: CUSTOM.md
+        root: project
+      - path: skills/shared/crctl/scripts/test/test-cr.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/test-cr-read-memory.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/controlled-shell-rules.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/cr-id-format.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/pipeline-structure.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/gate-registry.json
+        root: project
+      - path: skills/shared/crctl/scripts/test/suite-gate.mjs
+        root: project
+      kind: raw
+      logical_path: test-plan.md
+      project_id: tools
+      projection_version: v4
+      sha256: d1739ebb593c864717593e4baa6940a079525f7612f35dc3fb6335f28a3edc15
+    status: completed
+  understand:
+    confirmed_actor: ai
+    confirmed_at: '2026-12-04T18:50:24'
+    confirmed_by: dialog
+    confirmed_evidence: 确认 Gate 1，thorough
+    input_fingerprint: 580671d8996b934a8e541edb51cc54b916b07491a169b8dc72b6b1e54c8d6ecb
+    input_manifest:
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: projection
+      logical_path: canonical/proposals/2026-12-04-crctl-test-outbox-delivery.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: b1bc74117a0beb93ab2a4597e11aaacade9783dfb4b162937c3dd804b81394ac
+    - change_id: 2026-12-04-crctl-test-outbox-delivery
+      child_id: null
+      kind: projection
+      logical_path: proposal.md
+      project_id: tools
+      projection_version: v4
+      sha256: e18bef67d8289158bbb19d7b17ede2ca1771a681a0d95c1b9c1d4507c871b663
+    status: completed
+score_confidence: preliminary
+status: archived
+task_type: code
+traceability:
+  spec_scenarios: 0
+  tc_cases: 0
+  test_functions: 0
+version: '3.0'

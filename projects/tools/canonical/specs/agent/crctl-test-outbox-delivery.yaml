@@ -1,0 +1,124 @@
+# crctl-test-outbox-delivery.yaml — Agent 验证规格（Canonical YAML，AI 主读文档）
+
+meta:
+  task_id: crctl-test-outbox-delivery
+  change_id: 2026-12-04-crctl-test-outbox-delivery
+  created: '2026-12-04'
+  task_type: code
+  system: Tools crctl test outbox 事件发射与 controlled-shell 死白名单清理
+  preconditions:
+    - 从 tools 业务根运行；Node 版本与仓库 CI 一致。
+    - 每个 CP 使用显式测试文件路径与 ASCII 令牌过滤，不依赖 shell 通配符且不访问网络。
+    - 所有测试在临时目录创建独立 git 仓库与 worktree，finally 自动清理。
+
+steps:
+  - id: CP-TOB-001
+    description: crctl test pass 场景在 {installRoot}/.crctl/outbox/ 产出 1 条对齐 Multica 消费契约的 review/stage=test 事件，无 git commit 与 trace.tests*。
+    action: node --test --test-reporter=tap --test-name-pattern=TCTOB001 skills/shared/crctl/scripts/test/test-cr.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: ok 1 - TCTOB001
+      - type: stdout_contains
+        expected: '# pass 1'
+      - type: stdout_contains
+        expected: '# fail 0'
+
+  - id: CP-TOB-002
+    description: crctl test block 场景（非零退出与超时）保持退出码 0 并在 outbox 产出 test-status=block 及真实命令结果事件。
+    action: node --test --test-reporter=tap --test-name-pattern=TCTOB002 skills/shared/crctl/scripts/test/test-cr.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: ok 1 - TCTOB002
+      - type: stdout_contains
+        expected: '# pass 1'
+      - type: stdout_contains
+        expected: '# fail 0'
+
+  - id: CP-TOB-003
+    description: 同 inputDigest 幂等重放复用原 outbox 事件不重复落盘，且首轮缺失 outbox 时重放可按同确定性键补发。
+    action: node --test --test-reporter=tap --test-name-pattern=TCTOB003 skills/shared/crctl/scripts/test/test-cr.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: ok 1 - TCTOB003
+      - type: stdout_contains
+        expected: '# pass 1'
+      - type: stdout_contains
+        expected: '# fail 0'
+
+  - id: CP-TOB-004
+    description: 第 1 轮 block 后代码/结果变化触发第 2 轮自修复，outbox 新增独立事件且 commit_sha 与第 1 轮不同、attempt=2。
+    action: node --test --test-reporter=tap --test-name-pattern=TCTOB004 skills/shared/crctl/scripts/test/test-cr.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: ok 1 - TCTOB004
+      - type: stdout_contains
+        expected: '# pass 1'
+      - type: stdout_contains
+        expected: '# fail 0'
+
+  - id: CP-TOB-005
+    description: 前置/启动失败零 outbox 发射，且 CRCTL_OUTBOX_FAIL 故障注入只记 EMIT_FAILED 审计而不阻断主结果。
+    action: node --test --test-reporter=tap --test-name-pattern=TCTOB005 skills/shared/crctl/scripts/test/test-cr.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: ok 1 - TCTOB005
+      - type: stdout_contains
+        expected: '# pass 1'
+      - type: stdout_contains
+        expected: '# fail 0'
+
+  - id: CP-TOB-006
+    description: 既有 test-cr-read-memory.test.mjs 与 test-cr.test.mjs 完整回归全部通过（含既有 46 项与新增 5 项共 51 项）。
+    action: node --test --test-reporter=tap --test-concurrency=1 skills/shared/crctl/scripts/test/test-cr-read-memory.test.mjs skills/shared/crctl/scripts/test/test-cr.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: '# tests 51'
+      - type: stdout_contains
+        expected: '# pass 51'
+      - type: stdout_contains
+        expected: '# fail 0'
+
+  - id: CP-CSS-001
+    description: rules.json 保留 4 种有效 git show 形状（含 --name-only --format= 与 test-report.md）与 callers=["*"]，且跨文件规则测试全部通过。
+    action: node --test --test-reporter=tap --test-concurrency=1 skills/shared/crctl/scripts/test/controlled-shell-rules.test.mjs skills/shared/crctl/scripts/test/cr-id-format.test.mjs skills/shared/crctl/scripts/test/pipeline-structure.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: ok 1 - TC-CSS-001 TCCSS001
+      - type: stdout_contains
+        expected: '# tests 43'
+      - type: stdout_contains
+        expected: '# pass 43'
+      - type: stdout_contains
+        expected: '# fail 0'
+
+  - id: CP-CSS-002
+    description: rules.json 拒绝全部 trace.tests* 变体与 11 种近似形状，且 SKILL.md 与 CUSTOM.md 同步不再宣称放行 trace.tests*。
+    action: node --test --test-reporter=tap --test-name-pattern=TCCSS002 skills/shared/crctl/scripts/test/controlled-shell-rules.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: ok 1 - TC-CSS-002 TCCSS002
+      - type: stdout_contains
+        expected: '# pass 1'
+      - type: stdout_contains
+        expected: '# fail 0'
+
+rollback:
+  steps:
+    - 检查失败时只报告；取得授权后按实际差异定点恢复，不覆盖无关工作区改动。
+    - 临时目录中的测试夹具与 outbox 文件由各测试用例 finally 块清理，无生产状态残留。
