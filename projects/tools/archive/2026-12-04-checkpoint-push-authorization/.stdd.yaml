@@ -1,0 +1,306 @@
+approval_receipts:
+- confirmed_actor: ai
+  confirmed_at: '2026-12-04T15:06:59'
+  confirmed_by: dialog
+  confirmed_evidence: 确认 Gate 1
+  note: reapproved
+  prior_input_fingerprint: d615fa9f45cf2182b9107a078673418c8c10122e4d838c0850c8bd3dbbcf01a0
+  prior_input_manifest_json: '[{"change_id":"2026-12-04-checkpoint-push-authorization","child_id":null,"kind":"projection","logical_path":"canonical/proposals/2026-12-04-checkpoint-push-authorization.yaml","project_id":"tools","projection_version":"v4","sha256":"20f8eb2820bb37be8f777c82b981b90b78db3c8d7df9cb47a05bb74b937ac39b"},{"change_id":"2026-12-04-checkpoint-push-authorization","child_id":null,"kind":"projection","logical_path":"proposal.md","project_id":"tools","projection_version":"v4","sha256":"821c619bed50537403edd61ce0c318a63767dad4a78219ab429bd3cecd2d8b78"}]'
+  receipt_id: gate1-2026-12-04T15:06:59
+  recorded_at: '2026-12-04T16:31:53'
+  status: superseded
+- confirmed_actor: ai
+  confirmed_at: '2026-12-04T15:50:15'
+  confirmed_by: dialog
+  confirmed_evidence: 确认 Gate 2，长程模式。
+  note: reapproved
+  prior_input_fingerprint: 35cb0bca4844f3ef92644bf32a15ee53bcd19f8298ccb5dc86ac4797a5c83c33
+  prior_input_manifest_json: '[{"change_id":"2026-12-04-checkpoint-push-authorization","child_id":null,"kind":"raw","logical_path":"canonical/.canon-index.yaml","project_id":"tools","projection_version":"v4","sha256":"4aa4034fa43fb836e3f349739957f9c310ef6764aad1475b2dfa91ed63ea0827"},{"change_id":"2026-12-04-checkpoint-push-authorization","child_id":null,"kind":"projection","logical_path":"canonical/proposals/2026-12-04-checkpoint-push-authorization.yaml","project_id":"tools","projection_version":"v4","sha256":"20f8eb2820bb37be8f777c82b981b90b78db3c8d7df9cb47a05bb74b937ac39b"},{"change_id":"2026-12-04-checkpoint-push-authorization","child_id":null,"kind":"raw","logical_path":"canonical/specs/agent/checkpoint-push-authorization.yaml","project_id":"tools","projection_version":"v4","sha256":"d069d426ac0e02d642e2e675b4b7c4e98fbc3e7e51c0d766478f9f8d6871178a"},{"change_id":"2026-12-04-checkpoint-push-authorization","child_id":null,"kind":"raw","logical_path":"canonical/specs/code/crctl-checkpoint.yaml","project_id":"tools","projection_version":"v4","sha256":"d976cccd731f87089d979537ab1ef979e6884b89a4f54ccbeeed5b96f0dfe358"},{"change_id":"2026-12-04-checkpoint-push-authorization","child_id":null,"kind":"raw","logical_path":"design.md","project_id":"tools","projection_version":"v4","sha256":"3c34b3aa4a86a5fab0fccabf54d19bb22ea80182dd425256edef87a453eef35e"},{"change_id":"2026-12-04-checkpoint-push-authorization","child_id":null,"kind":"projection","logical_path":"proposal.md","project_id":"tools","projection_version":"v4","sha256":"821c619bed50537403edd61ce0c318a63767dad4a78219ab429bd3cecd2d8b78"},{"change_id":"2026-12-04-checkpoint-push-authorization","child_id":null,"kind":"raw","logical_path":"specs/crctl-checkpoint/spec.md","project_id":"tools","projection_version":"v4","sha256":"92b309d8f3c16c931acc3514a1b60482e166712c0bbd58c686eb760f927ecece"},{"change_id":"2026-12-04-checkpoint-push-authorization","child_id":null,"inputs":[{"path":"skills/shared/crctl/scripts/crctl.mjs","root":"project"},{"path":"skills/shared/crctl/scripts/lib/workspace-transactions.mjs","root":"project"},{"path":"skills/shared/crctl/scripts/lib/change-scope.mjs","root":"project"},{"path":"skills/shared/crctl/scripts/lib/repository-identity.mjs","root":"project"},{"path":"skills/shared/crctl/scripts/test/checkpoint-authorization.test.mjs","root":"project"},{"path":"skills/shared/crctl/scripts/test/checkpoint-tx.test.mjs","root":"project"},{"path":"skills/shared/crctl/scripts/test/merge-fixture.mjs","root":"project"},{"path":"skills/shared/crctl/scripts/test/tac-control-fixture.mjs","root":"project"},{"path":"skills/shared/crctl/scripts/test/gate-registry.json","root":"project"},{"path":"skills/shared/crctl/scripts/test/suite-gate.mjs","root":"project"},{"path":"skills/sync/push-progress/SKILL.md","root":"project"}],"kind":"raw","logical_path":"test-plan.md","project_id":"tools","projection_version":"v4","sha256":"4ab38159ad7cd1a50c2eeda8b8f78705505435475e8975a370973546e5a77f66"}]'
+  receipt_id: gate2-2026-12-04T15:50:15
+  recorded_at: '2026-12-04T16:31:53'
+  status: superseded
+change_id: 2026-12-04-checkpoint-push-authorization
+complexity_score: null
+current_phase: build
+last_modified: '2026-12-04T15:50:15.989780'
+long_range:
+  enabled: true
+  mode: full_auto
+  pre_auth_completed: true
+  pre_auth_evidence: 确认 Gate 1 和 Gate 2，长程模式。到 checkpoint-tx 全量回归前停下来。
+  pre_auth_timestamp: '2026-12-04T16:31:54.052257'
+mode: standard
+phases:
+  build:
+    confirmed_actor: ai
+    confirmed_at: '2026-12-04T18:06:28'
+    confirmed_by: dialog
+    confirmed_evidence: 确认 Gate 3，完成收尾工作
+    input_fingerprint: 465c984976fd690a18a659ab403c2d579663051621a2bf00c56e7d6dcb4c6002
+    input_manifest:
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: projection
+      logical_path: .stdd.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: b5aeb0ad5ee5a0bb36d6e419109c8bd4ce02ef304a0fc73f96ff1a6894c4d103
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: raw
+      logical_path: canonical/.canon-index.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 4aa4034fa43fb836e3f349739957f9c310ef6764aad1475b2dfa91ed63ea0827
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: projection
+      logical_path: canonical/proposals/2026-12-04-checkpoint-push-authorization.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: d58b73a4dbd065127176458f3c6779315e12bcbf3138cac83669b6a0d74a1788
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/agent/checkpoint-push-authorization.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 46cbf56338e70aa007568a2e2d52f86b271cbb398ceb5c1213f34bb6b7135eb5
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/code/crctl-checkpoint.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 572935b53a282ae0324c3107ccc62b074482e570ee34eb68d267f16173aca471
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: raw
+      logical_path: design-adjustments.md
+      project_id: tools
+      projection_version: v4
+      sha256: e1635d17e986955977e1311118531be8933ceb8def4edf686f5b7c3a91c54d95
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: raw
+      logical_path: design.md
+      project_id: tools
+      projection_version: v4
+      sha256: c416bc19caa80709b485be9852bc06858e2044a32f39dc6a8011d1f6aaf13685
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: raw
+      logical_path: pending-adjustments.md
+      project_id: tools
+      projection_version: v4
+      sha256: f28f6670058a1f4c2f53c318888507c87bda3d70ace28086cd41b88224f35ab5
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: projection
+      logical_path: proposal.md
+      project_id: tools
+      projection_version: v4
+      sha256: 26ac94d0cc4f9259061aa4dc2a7d4bda567d5775efb15e9d34ea086ac25e5ad3
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: raw
+      logical_path: specs/crctl-checkpoint/spec.md
+      project_id: tools
+      projection_version: v4
+      sha256: 5647f6e3b586dce1d32273b8fc340ea90992f5e3323886c0a6851051acd7615b
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      inputs:
+      - path: skills/shared/crctl/scripts/crctl.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/lib/workspace-transactions.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/lib/change-scope.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/checkpoint-tx.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/merge-fixture.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/tac-control-fixture.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/gate-registry.json
+        root: project
+      - path: skills/shared/crctl/scripts/test/suite-gate.mjs
+        root: project
+      - path: skills/sync/push-progress/SKILL.md
+        root: project
+      kind: raw
+      logical_path: test-plan.md
+      project_id: tools
+      projection_version: v4
+      sha256: 0c0b9304766d57585ae6077dc561e17a053a699db198fdf1cc524c3c93193967
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: raw
+      logical_path: test-report.md
+      project_id: tools
+      projection_version: v4
+      sha256: 8712b13f4343cfebbae26f23ae3e98d1ddac7c2c16832832b1cb9656903a09b1
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: raw
+      logical_path: validation/runs/cpa-evidence-2/agent-verification-report.md
+      project_id: tools
+      projection_version: v4
+      sha256: 2cbeafa7cc1289148e7145e9c324fcaf5a7c0839b2f7c106ce6b5f6cc20938d0
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: projection
+      logical_path: validation/runs/cpa-evidence-2/inputs/agent-specs/checkpoint-push-authorization.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 673d430ace4cb489af39bb477a3976bf897e326ffb288740fb1d9ede63f886a3
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: projection
+      logical_path: validation/runs/cpa-evidence-2/inputs/config.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 6533bfe04c6d3b0896098955bddef3505350644ee9b1a4b7c4143f5dabd26f63
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: raw
+      logical_path: validation/runs/cpa-evidence-2/inputs/test-plan.md
+      project_id: tools
+      projection_version: v4
+      sha256: 28c993d428db72ccea22d9d325a0090603ae606aa308347668cf6b7254c02a45
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: projection
+      logical_path: validation/runs/cpa-evidence-2/tc-evidence.json
+      project_id: tools
+      projection_version: v4
+      sha256: 1224d6de72135e736b15e1dc1df5eebf942189230f4ed5942cbe5778cc78fe63
+    selected_evidence:
+    - validation/runs/cpa-evidence-2/agent-verification-report.md
+    - validation/runs/cpa-evidence-2/inputs/agent-specs/checkpoint-push-authorization.yaml
+    - validation/runs/cpa-evidence-2/inputs/config.yaml
+    - validation/runs/cpa-evidence-2/inputs/test-plan.md
+    - validation/runs/cpa-evidence-2/tc-evidence.json
+    slices_completed:
+      S1:
+        new_tests: 6
+        status: done
+        tc_coverage: 6/6
+        verified_at: '2026-12-04T18:01:23.540647'
+    status: completed
+  deliver:
+    status: pending
+  spec:
+    confirmed_actor: ai
+    confirmed_at: '2026-12-04T16:31:53'
+    confirmed_by: dialog
+    confirmed_evidence: 确认 Gate 1 和 Gate 2，长程模式。到 checkpoint-tx 全量回归前停下来。
+    input_fingerprint: e884a3d9bb4636503604136c18792ca1f034e7b70ed62358a5adf4c444acfa77
+    input_manifest:
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: raw
+      logical_path: canonical/.canon-index.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 4aa4034fa43fb836e3f349739957f9c310ef6764aad1475b2dfa91ed63ea0827
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: projection
+      logical_path: canonical/proposals/2026-12-04-checkpoint-push-authorization.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: d58b73a4dbd065127176458f3c6779315e12bcbf3138cac83669b6a0d74a1788
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/agent/checkpoint-push-authorization.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 46cbf56338e70aa007568a2e2d52f86b271cbb398ceb5c1213f34bb6b7135eb5
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: raw
+      logical_path: canonical/specs/code/crctl-checkpoint.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: 572935b53a282ae0324c3107ccc62b074482e570ee34eb68d267f16173aca471
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: raw
+      logical_path: design.md
+      project_id: tools
+      projection_version: v4
+      sha256: c416bc19caa80709b485be9852bc06858e2044a32f39dc6a8011d1f6aaf13685
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: projection
+      logical_path: proposal.md
+      project_id: tools
+      projection_version: v4
+      sha256: 26ac94d0cc4f9259061aa4dc2a7d4bda567d5775efb15e9d34ea086ac25e5ad3
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: raw
+      logical_path: specs/crctl-checkpoint/spec.md
+      project_id: tools
+      projection_version: v4
+      sha256: 5647f6e3b586dce1d32273b8fc340ea90992f5e3323886c0a6851051acd7615b
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      inputs:
+      - path: skills/shared/crctl/scripts/crctl.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/lib/workspace-transactions.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/lib/change-scope.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/checkpoint-tx.test.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/merge-fixture.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/tac-control-fixture.mjs
+        root: project
+      - path: skills/shared/crctl/scripts/test/gate-registry.json
+        root: project
+      - path: skills/shared/crctl/scripts/test/suite-gate.mjs
+        root: project
+      - path: skills/sync/push-progress/SKILL.md
+        root: project
+      kind: raw
+      logical_path: test-plan.md
+      project_id: tools
+      projection_version: v4
+      sha256: 0c0b9304766d57585ae6077dc561e17a053a699db198fdf1cc524c3c93193967
+    status: completed
+  understand:
+    confirmed_actor: ai
+    confirmed_at: '2026-12-04T16:31:53'
+    confirmed_by: dialog
+    confirmed_evidence: 确认 Gate 1 和 Gate 2，长程模式。到 checkpoint-tx 全量回归前停下来。
+    input_fingerprint: eeb55b3489f5a43ade2c5ea25fbf549b44124032f44458495eb0d7fa42bd07b3
+    input_manifest:
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: projection
+      logical_path: canonical/proposals/2026-12-04-checkpoint-push-authorization.yaml
+      project_id: tools
+      projection_version: v4
+      sha256: d58b73a4dbd065127176458f3c6779315e12bcbf3138cac83669b6a0d74a1788
+    - change_id: 2026-12-04-checkpoint-push-authorization
+      child_id: null
+      kind: projection
+      logical_path: proposal.md
+      project_id: tools
+      projection_version: v4
+      sha256: 26ac94d0cc4f9259061aa4dc2a7d4bda567d5775efb15e9d34ea086ac25e5ad3
+    status: completed
+score_confidence: null
+status: archived
+task_type: code
+traceability:
+  spec_scenarios: 0
+  tc_cases: 0
+  test_functions: 0
+version: '3.0'

@@ -1,0 +1,77 @@
+meta:
+  task_id: checkpoint-push-authorization
+  change_id: 2026-12-04-checkpoint-push-authorization
+  created: '2026-12-04'
+  task_type: code
+  system: crctl checkpoint 发布授权边界（tools 侧）
+  preconditions:
+    - 从 tools 业务根运行；Node 版本与仓库 CI 一致。
+    - 测试使用临时 bare remote、worktree 与签名 trust root，不访问网络。
+    - 每个 CP 以 ASCII 用例令牌开头，失败时保留具体测试名。
+
+steps:
+  - id: CP-CPA-001
+    description: 同批合法与越界非 KB 目标在任何副作用前失败，各仓远端与本地 HEAD 均不变。
+    action: node --test --test-reporter=tap --test-name-pattern=TCCPA001 skills/shared/crctl/scripts/test/checkpoint-tx.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: ok 1 - TCCPA001
+      - type: stdout_contains
+        expected: '# pass 1'
+  - id: CP-CPA-002
+    description: 越界仓的新建远端分支在创建前被拒绝，合法仓远端也不推进。
+    action: node --test --test-reporter=tap --test-name-pattern=TCCPA002 skills/shared/crctl/scripts/test/checkpoint-tx.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: ok 1 - TCCPA002
+      - type: stdout_contains
+        expected: '# pass 1'
+  - id: CP-CPA-003
+    description: 合同 CR 有非 KB 目标而无可用授权时以 EXECUTION_CONSUMPTION_REQUIRED 零副作用失败。
+    action: node --test --test-reporter=tap --test-name-pattern=TCCPA003 skills/shared/crctl/scripts/test/checkpoint-tx.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: ok 1 - TCCPA003
+      - type: stdout_contains
+        expected: '# pass 1'
+  - id: CP-CPA-004
+    description: 仅通过 CRCTL_EXECUTION_TRUST_ROOT 读取授权，且未授权的未更新仓不阻断合法发布。
+    action: node --test --test-reporter=tap --test-name-pattern=TCCPA004 skills/shared/crctl/scripts/test/checkpoint-tx.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: ok 1 - TCCPA004
+      - type: stdout_contains
+        expected: '# pass 1'
+  - id: CP-CPA-005
+    description: 既有 legacy checkpoint happy path、no-op 与恢复用例保持通过。
+    action: node --test --test-reporter=tap skills/shared/crctl/scripts/test/checkpoint-tx.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: ok 1 - checkpoint happy path
+      - type: stdout_contains
+        expected: '# fail 0'
+  - id: CP-CPA-006
+    description: 合同 CR 无授权但只更新 KB 时照常发布。
+    action: node --test --test-reporter=tap --test-name-pattern=TCCPA006 skills/shared/crctl/scripts/test/checkpoint-tx.test.mjs
+    assertions:
+      - type: exit_code
+        expected: 0
+      - type: stdout_contains
+        expected: ok 1 - TCCPA006
+      - type: stdout_contains
+        expected: '# pass 1'
+
+rollback:
+  steps:
+    - 删除测试创建的临时 bare remote、worktree 和 trust root；fixture 在 finally 中清理。
+    - 生产失败时不手工清理 CR worktree 或远端分支；授权预检失败没有副作用，修配置后重跑即可。

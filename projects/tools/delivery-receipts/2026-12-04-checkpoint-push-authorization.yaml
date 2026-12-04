@@ -1,0 +1,28 @@
+schema_version: 1
+project_id: tools
+change: 2026-12-04-checkpoint-push-authorization
+parent_batch: null
+run_id: cpa-evidence-2
+evidence_record: validation/runs/cpa-evidence-2/tc-evidence.json
+business_commit: d2614e87c632f254746d01e101d522c3d31a92a8
+bound_at: '2026-12-04T18:10:54'
+project_inputs:
+- path: skills/shared/crctl/scripts/crctl.mjs
+  sha256: 441b3128ea238d3f247c1a9576745dcbe395cf164ef25c8d4c465fb427b98475
+- path: skills/shared/crctl/scripts/lib/change-scope.mjs
+  sha256: 633a73177d26c759002551a9851c7f6530d1db87d6fc6ff962d8494c24def40e
+- path: skills/shared/crctl/scripts/lib/workspace-transactions.mjs
+  sha256: 194596976f9632ccda732dcdd017342c6c483d8dd7f0fadb8bdcf65d3cefd76b
+- path: skills/shared/crctl/scripts/test/checkpoint-tx.test.mjs
+  sha256: 7d3898fdbd3998247a50031817d53adb1c93c457a74560448427d178daf0873e
+- path: skills/shared/crctl/scripts/test/gate-registry.json
+  sha256: ebfd68c410644d07bea045d0d4299d3b657fcc5c5bcb406f0474681593f4b72a
+- path: skills/shared/crctl/scripts/test/merge-fixture.mjs
+  sha256: 6f9745fc1f9b26e2b4811fad7cd4293de639d907a2901adec72acc438b4b0e3b
+- path: skills/shared/crctl/scripts/test/suite-gate.mjs
+  sha256: 8dbdd47c6898b90dfa691b00471ba41883bc25add93bafbf27ce022709af8727
+- path: skills/shared/crctl/scripts/test/tac-control-fixture.mjs
+  sha256: bbd2d63929e46a83681f5a3e3b23cf9b26c798cf4c89c34b919ed41cf6ef2324
+- path: skills/sync/push-progress/SKILL.md
+  sha256: 0262bd80ee9d9e84123034b5fea4048787e997e43b3c8b2dc8bfb7c0cf8abf2d
+project_inputs_sha256: 003561f8262952f382614c9631af943345066efd52312ac8dae9884af62264f4

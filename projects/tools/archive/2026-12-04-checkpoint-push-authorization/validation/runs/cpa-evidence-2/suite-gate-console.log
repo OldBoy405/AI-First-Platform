@@ -1,0 +1,1145 @@
+{
+  "schema": "crctl-suite-gate-report/v1",
+  "command": "node --test --test-reporter=tap <101 files> [--experimental-vm-modules: durable-lock-release-memory.test.mjs, execution-transaction-cleanup-memory.test.mjs, git-run-raw-bytes-memory.test.mjs, read-hash-memory.test.mjs, repair-origin-kind-memory.test.mjs] (pool=15, availableParallelism=16)",
+  "observer": "tap-per-file",
+  "duration_ms": 899155,
+  "converged": true,
+  "exit_code": 0,
+  "files_executed": 101,
+  "cases_executed": 2281,
+  "skipped_file_level": 0,
+  "deferred": [],
+  "files": [
+    {
+      "file": "approve-commit-pathspec.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 3,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 5830
+    },
+    {
+      "file": "approve-snapshot-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 10,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 1088
+    },
+    {
+      "file": "archive-tx.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 48,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 899133
+    },
+    {
+      "file": "backlog-lock-order-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 2,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 463
+    },
+    {
+      "file": "caller-contract.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 17,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 1573
+    },
+    {
+      "file": "change-scope.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 34,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 38358
+    },
+    {
+      "file": "check-agents-contract.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 3,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 384
+    },
+    {
+      "file": "check-skill-matrix.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 8,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 2273
+    },
+    {
+      "file": "checkpoint-outbox-cli-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 7,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 552
+    },
+    {
+      "file": "checkpoint-outbox-cli.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 1,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 23734
+    },
+    {
+      "file": "checkpoint-outbox.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 16,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 652
+    },
+    {
+      "file": "checkpoint-tx.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 38,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 419305
+    },
+    {
+      "file": "checkpoint-version-lock.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 4,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 41538
+    },
+    {
+      "file": "commit-pathspec-class.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 17,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 28168
+    },
+    {
+      "file": "competitive-report.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 15,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 33396
+    },
+    {
+      "file": "component-not-applicable-scope.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 14,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 321
+    },
+    {
+      "file": "contract-scan.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 45,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 3039
+    },
+    {
+      "file": "control-json-duplicate-keys.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 13,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 340
+    },
+    {
+      "file": "control-operation-domain.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 38,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 408
+    },
+    {
+      "file": "control-payload-decode-limit.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 5,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 650
+    },
+    {
+      "file": "controlled-shell-rules.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 2,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 345
+    },
+    {
+      "file": "controlled-shell-runtime-worktree-shapes.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 3,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 377
+    },
+    {
+      "file": "cr-id-format.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 5,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 540
+    },
+    {
+      "file": "crctl-git-shim-path.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 1,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 478
+    },
+    {
+      "file": "crctl-summary.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 8,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 21321
+    },
+    {
+      "file": "crctl.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 318,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 568364
+    },
+    {
+      "file": "delivery-contract.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 16,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 47535
+    },
+    {
+      "file": "delivery-trust-anchor-chain.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 2,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 118553
+    },
+    {
+      "file": "durable-lock-release-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 16,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 827
+    },
+    {
+      "file": "durable-recovery-read-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 7,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 486
+    },
+    {
+      "file": "durable-tx.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 71,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 5783
+    },
+    {
+      "file": "empty-ledger-finalize-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 8,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 437
+    },
+    {
+      "file": "evidence-author-identity-shape.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 22,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 400
+    },
+    {
+      "file": "evidence-authorization-current-digest.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 17,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 319
+    },
+    {
+      "file": "evidence-contract-invalid.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 28,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 323
+    },
+    {
+      "file": "evidence-delivery-gate.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 14,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 19822
+    },
+    {
+      "file": "evidence-explicit-report-failure.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 15,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 412
+    },
+    {
+      "file": "evidence-frontmatter-exact.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 9,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 327
+    },
+    {
+      "file": "evidence-mechanical-contract-identity.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 22,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 255
+    },
+    {
+      "file": "evidence-mechanical-digest-guard.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 18,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 341
+    },
+    {
+      "file": "evidence-mechanical-shell-exe.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 26,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 378
+    },
+    {
+      "file": "evidence-receipt-reuse.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 1,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 80405
+    },
+    {
+      "file": "evidence-required-facts.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 25,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 313
+    },
+    {
+      "file": "evidence-review-uuid-case.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 10,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 325
+    },
+    {
+      "file": "evidence-yaml-opt-in.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 57,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 293
+    },
+    {
+      "file": "execution-authorization-time.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 62,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 975
+    },
+    {
+      "file": "execution-authorization.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 176,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 209496
+    },
+    {
+      "file": "execution-binding-endpoint.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 24,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 4884
+    },
+    {
+      "file": "execution-control-isolation.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 3,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 13321
+    },
+    {
+      "file": "execution-control-policy.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 40,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 2057
+    },
+    {
+      "file": "execution-control-protocol.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 5,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 867
+    },
+    {
+      "file": "execution-control-readiness.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 19,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 261
+    },
+    {
+      "file": "execution-control-recovery.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 47,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 322
+    },
+    {
+      "file": "execution-control-store.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 32,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 1296
+    },
+    {
+      "file": "execution-control-worker.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 2,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 288
+    },
+    {
+      "file": "execution-transaction-cleanup-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 81,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 2844
+    },
+    {
+      "file": "execution-transaction.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 54,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 129138
+    },
+    {
+      "file": "fault-harness.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 9,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 18997
+    },
+    {
+      "file": "git-run-raw-bytes-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 10,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 504
+    },
+    {
+      "file": "guard-protected-paths.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 5,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 1456
+    },
+    {
+      "file": "lint-prompts.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 42,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 7548
+    },
+    {
+      "file": "lock-gate-recovery.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 7,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 484
+    },
+    {
+      "file": "lock-gate-serialization.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 5,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 795
+    },
+    {
+      "file": "lock-stale-takeover.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 4,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 572
+    },
+    {
+      "file": "merge-effects.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 21,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 269
+    },
+    {
+      "file": "merge-facts.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 14,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 467
+    },
+    {
+      "file": "merge-release-recovery.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 4,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 89838
+    },
+    {
+      "file": "merge-scope-write-set.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 26,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 313
+    },
+    {
+      "file": "merge-tx.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 23,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 351379
+    },
+    {
+      "file": "node-trust-root.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 8,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 138751
+    },
+    {
+      "file": "optional-read-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 5,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 409
+    },
+    {
+      "file": "outbox-emit-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 6,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 347
+    },
+    {
+      "file": "owner-source-scan.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 10,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 8610
+    },
+    {
+      "file": "pipeline-structure.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 36,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 737
+    },
+    {
+      "file": "planning-entry.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 10,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 22202
+    },
+    {
+      "file": "read-hash-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 35,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 547
+    },
+    {
+      "file": "receipt-protocol-pairing.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 6,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 8898
+    },
+    {
+      "file": "register-applied-not-evidence.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 5,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 49849
+    },
+    {
+      "file": "register-entry-idempotent.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 3,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 376
+    },
+    {
+      "file": "register-tx.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 59,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 463660
+    },
+    {
+      "file": "repair-governance.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 30,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 61907
+    },
+    {
+      "file": "repair-origin-kind-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 28,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 1214
+    },
+    {
+      "file": "repair-trust-anchor-chain.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 2,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 34521
+    },
+    {
+      "file": "review-loop-anchor-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 4,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 352
+    },
+    {
+      "file": "skill-scope.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 3,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 233
+    },
+    {
+      "file": "suite-gate-count.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 8,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 2343
+    },
+    {
+      "file": "suite-gate-leaf-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 40,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 1856
+    },
+    {
+      "file": "terminal-audit.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 3,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 101423
+    },
+    {
+      "file": "test-cr-read-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 14,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 441
+    },
+    {
+      "file": "test-cr.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 32,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 63393
+    },
+    {
+      "file": "trace-outbox.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 12,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 186994
+    },
+    {
+      "file": "trace-semantic.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 5,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 1528
+    },
+    {
+      "file": "trust-anchor-chain.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 6,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 65551
+    },
+    {
+      "file": "upgrade-check.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 2,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 19679
+    },
+    {
+      "file": "version-set.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 12,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 149489
+    },
+    {
+      "file": "workspace-freshness.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 43,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 243482
+    },
+    {
+      "file": "workspace-inspect-authority.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 1,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 7169
+    },
+    {
+      "file": "workspace-resolver.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 10,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 8025
+    },
+    {
+      "file": "writeback-tx.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 43,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 568341
+    },
+    {
+      "file": "writeset-root-memory.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 4,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 273
+    },
+    {
+      "file": "yaml-subset.test.mjs",
+      "state": "ok",
+      "exit_code": 0,
+      "cases": 22,
+      "failures": [],
+      "skipped_cases": 0,
+      "todo": 0,
+      "duration_ms": 262
+    }
+  ],
+  "failures": [],
+  "warnings": [],
+  "checks": [
+    {
+      "code": "SUITE_REGISTRY_MISSING",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "code": "SUITE_REGISTRY_SCHEMA_INVALID",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "code": "SUITE_REPORT_UNPARSEABLE",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "code": "SUITE_FILE_LOAD_FAILURE",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "code": "SUITE_MANIFEST_FILE_DRIFT",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "code": "SUITE_MANIFEST_CASE_DROP",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "code": "EXCEPTION_FIELD_MISSING",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "code": "EXCEPTION_SCHEMA_INVALID",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "code": "EXCEPTION_DUPLICATE",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "code": "EXCEPTION_EXPIRED",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "code": "EXCEPTION_NOT_OBSERVED",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "code": "SUITE_FAILURES_UNREGISTERED",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "code": "SUITE_NONCONVERGENCE",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "code": "SUITE_FILES_HELD",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "code": "SUITE_FILES_HELD_EXTERNAL",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "registry": {
+    "sha256": "dc1d36cd62e570bd6c8692a6e3c851ad65a17e5458e426b99f211b3d2786aff6",
+    "exceptions_count": 0
+  },
+  "platform": {
+    "platform": "win32",
+    "node": "24.15.0"
+  },
+  "verdict": "pass"
+}
+suite-gate: command=node --test --test-reporter=tap <101 files> [--experimental-vm-modules: durable-lock-release-memory.test.mjs, execution-transaction-cleanup-memory.test.mjs, git-run-raw-bytes-memory.test.mjs, read-hash-memory.test.mjs, repair-origin-kind-memory.test.mjs] (pool=15, availableParallelism=16)
+suite-gate: observer=tap-per-file duration_ms=899155 converged=true exit_code=0
+suite-gate: files_executed=101 cases_executed=2281 skipped_file_level=0
+suite-gate: failures=0
+suite-gate: registry_sha256=dc1d36cd62e570bd6c8692a6e3c851ad65a17e5458e426b99f211b3d2786aff6 exceptions_count=0
+suite-gate: verdict=pass
+   "code": "SUITE_FILES_HELD",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "code": "SUITE_FILES_HELD_EXTERNAL",
+      "ok": true,
+      "detail": "ok"
+    }
+  ],
+  "registry": {
+    "sha256": "dc1d36cd62e570bd6c8692a6e3c851ad65a17e5458e426b99f211b3d2786aff6",
+    "exceptions_count": 0
+  },
+  "platform": {
+    "platform": "win32",
+    "node": "24.15.0"
+  },
+  "verdict": "block"
+}
+suite-gate: command=node --test --test-reporter=tap <101 files> [--experimental-vm-modules: durable-lock-release-memory.test.mjs, execution-transaction-cleanup-memory.test.mjs, git-run-raw-bytes-memory.test.mjs, read-hash-memory.test.mjs, repair-origin-kind-memory.test.mjs] (pool=15, availableParallelism=16)
+suite-gate: observer=tap-per-file duration_ms=1045586 converged=true exit_code=1
+suite-gate: files_executed=101 cases_executed=2281 skipped_file_level=0
+suite-gate: failures=3 [inbox-emit：缺 --event → BAD_ARGS；--payload 非法 JSON → BAD_ARGS | review repair：approve commit 后崩溃由 tx trailer 判定已提交，不回滚 authority | CR-2026-057 FR-15/B-SDD-005：禁止状态零恢复——merging 夹具预置 version/{cr} 残留 → STATE_INVALID 且 journal 原样保留]
+suite-gate: registry_sha256=dc1d36cd62e570bd6c8692a6e3c851ad65a17e5458e426b99f211b3d2786aff6 exceptions_count=0
+suite-gate: check_failed=SUITE_FAILURES_UNREGISTERED detail=未登记失败：inbox-emit：缺 --event → BAD_ARGS；--payload 非法 JSON → BAD_ARGS、review repair：approve commit 后崩溃由 tx trailer 判定已提交，不回滚 authority、CR-2026-057 FR-15/B-SDD-005：禁止状态零恢复——merging 夹具预置 version/{cr} 残留 → STATE_INVALID 且 journal 原样保留
+suite-gate: verdict=block
